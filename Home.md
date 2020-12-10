@@ -3,8 +3,8 @@
 This page contains an up-to-date analysis of GISAID genomes until November 30, 2020 (229116 FASTA sequences), available in GISAID database (https://www.gisaid.org/). GISAID encourages to be aware of metadata and acknowledgements to the submitter laboratories, but currently only accepts downloads of no more than 10000 sequences. For that, we stored these 229116 FASTA sequences including metadata/acknowledgements as chunks of <10000 fasta sequences here: https://usegalaxy.org/u/carlosfarkas/h/human-gisaid-sequences-jan-nov-2020. 
 The merge is also included (all_seqs_human_GISAID_Nov_30_2020.fasta). 
 
-### Full pipeline
-  Using the provided merge file and specifiying full path to covid19-refseq.fasta contained in SARS-CoV-2 repo (i.e: /home/user/test/SARS-CoV-2-freebayes/covid19-refseq.fasta), users can obtain a single worldwide VCF with viral frequency in four steps as follows:
+### Two-Step Full pipeline
+  Using the provided merge file and specifiying full path to covid19-refseq.fasta contained in SARS-CoV-2 repo (as example: /home/user/test/SARS-CoV-2-freebayes/covid19-refseq.fasta), users can obtain a single worldwide VCF with calculated viral frequencies in two steps (3 and 4) after downloading the repo and the GISAID sequences as follows:
 
 ``` 
 # (1) Clone Repository anywhere
