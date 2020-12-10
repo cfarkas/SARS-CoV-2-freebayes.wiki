@@ -44,8 +44,8 @@ Users can increase ulimit number or become root (sudo -i) to calculate number of
 ```
 ulimit -s 299999
 {
-vcf= ls -1 *.vcf
-for vcf in *.vcf; do grep -P 'NC_045512.2\t' ${vcf} -c
+vcf= ls -1 EPI_*.vcf
+for vcf in EPI_*.vcf; do grep -P 'NC_045512.2\t' ${vcf} -c
 done
 #
 } | tee logfile_variants_GISAID_freebayes
