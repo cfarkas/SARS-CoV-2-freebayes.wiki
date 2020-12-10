@@ -36,3 +36,23 @@ cd all_variants
 ../SARS-CoV-2-freebayes/SARS-CoV-2-merge-variants.sh /home/user/test/SARS-CoV-2-freebayes/covid19-refseq.fasta
 ```
 
+Users can increase ulimit number or become root (sudo -i) to calculate number of variants per genome. Inside all_variants folder, do:
+
+```
+ulimit -s 299999
+{
+vcf= ls -1 *.vcf
+for vcf in *.vcf; do grep -P 'NC_045512.2\t' ${vcf} -c
+done
+#
+} | tee logfile_variants_GISAID_freebayes
+#
+grep "EPI_ISL_" logfile_variants_GISAID_freebayes > vcf_files
+grep -v "EPI_ISL_" logfile_variants_GISAID_freebayes > variants_per_sample
+paste vcf_files variants_per_sample > logfile_variants_GISAID
+rm vcf_files variants_per_sample
+sed -i 's/.fa.left.vcf//'g logfile_variants_GISAID
+rm logfile_variants_GISAID_freebayes
+```
+
+logfile_variants_GISAID file contains the GISAID accession along with the number of detected variants. 
