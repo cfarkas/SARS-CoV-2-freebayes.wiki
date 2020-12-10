@@ -4,7 +4,7 @@ This page contains an up-to-date analysis of GISAID genomes until November 30, 2
 The merge is also included (all_seqs_human_GISAID_Nov_30_2020.fasta). 
 
 ### Two-Step Full pipeline
-  Using the provided merge file and specifiying full path to covid19-refseq.fasta contained in SARS-CoV-2 repo (as example: /home/user/test/SARS-CoV-2-freebayes/covid19-refseq.fasta), users can obtain a single worldwide VCF with calculated viral frequencies in two steps (3 and 4) after downloading the repo and the GISAID sequences as follows:
+  Using the provided merge file and specifiying full path to covid19-refseq.fasta contained in SARS-CoV-2 repo (as example: /home/user/test/SARS-CoV-2-freebayes/covid19-refseq.fasta), users can obtain a single worldwide VCF with calculated viral frequencies in two steps (3 and 4) after downloading this repository and the GISAID sequences as follows:
 
 ``` 
 # (1) Clone Repository anywhere
