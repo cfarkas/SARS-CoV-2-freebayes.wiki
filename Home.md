@@ -19,9 +19,8 @@ wget -O all_seqs_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/b
 pyfasta split -n 3 all_seqs_human_GISAID_Nov_30_2020.fasta && gzip all_seqs_human_GISAID_Nov_30_2020.fasta && rm *.fasta.flat *.fasta.gdx
 
 
-# (3) Processing fasta chunks using 10 threads (provide full path to covid19-refseq.fasta)
-sudo -i  # become root. if you can increase ulimit in your workstation, there is no need for this. 
-ulimit -n 1000000 && ulimit -s 1000000  # increase stack size and open file limit, see README_ulimit for details.
+# (3) Processing fasta chunks using 10 threads (provide full path to covid19-refseq.fasta) 
+ulimit -n 1000000 && ulimit -s 299999  # increase stack size and open file limit, see README_ulimit for details.
 for fasta in *.fasta; do
 ./SARS-CoV-2-freebayes/SARS-CoV-2-processing-fasta.sh ${fasta} /home/user/test/SARS-CoV-2-freebayes/covid19-refseq.fasta 10
 done
@@ -34,8 +33,7 @@ cp ./all_seqs_human_GISAID_Nov_30_2020.0.fasta.split/*vcf ./all_variants/
 cp ./all_seqs_human_GISAID_Nov_30_2020.1.fasta.split/*vcf ./all_variants/
 cp ./all_seqs_human_GISAID_Nov_30_2020.2.fasta.split/*vcf ./all_variants/
 cd all_variants
-sudo -i  # become root. if you can increase ulimit in your workstation, there is no need for this. 
-ulimit -n 1000000 && ulimit -s 1000000  # increase stack size and open file limit, see README_ulimit for details.
+ulimit -n 1000000 && ulimit -s 299999  # increase stack size and open file limit, see README_ulimit for details.
 ../SARS-CoV-2-freebayes/SARS-CoV-2-merge-variants.sh /home/user/test/SARS-CoV-2-freebayes/covid19-refseq.fasta
 ```
 
