@@ -15,10 +15,10 @@ samtools faidx ./SARS-CoV-2-freebayes/covid19-refseq.fasta && chmod 755 ./SARS-C
 wget -O all_seqs_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b523c5f87fbb2ad179/display?to_ext=fasta 
 pyfasta split -n 3 all_seqs_human_GISAID_Nov_30_2020.fasta && gzip all_seqs_human_GISAID_Nov_30_2020.fasta && rm *.fasta.flat *.fasta.gdx
 
-# (3) Processing fasta chunks using 10 threads 
+# (3) Processing fasta chunks using 10 threads. Provide full path to covid19-refseq.fasta 
 ulimit -n 1000000 && ulimit -s 299999  # increase stack size and open file limit, see README_ulimit for details.
 for fasta in *.fasta; do
-./SARS-CoV-2-freebayes/SARS-CoV-2-processing-fasta.sh ${fasta} ./SARS-CoV-2-freebayes/covid19-refseq.fasta 10
+./SARS-CoV-2-freebayes/SARS-CoV-2-processing-fasta.sh ${fasta} /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta 10
 done
 
 # (4) Merging variants. Copy VCF files in the processed folders and execute SARS-CoV-2-merge-variants.sh
@@ -28,7 +28,7 @@ cp ./all_seqs_human_GISAID_Nov_30_2020.1.fasta.split/*vcf ./all_variants/
 cp ./all_seqs_human_GISAID_Nov_30_2020.2.fasta.split/*vcf ./all_variants/
 cd all_variants
 ulimit -n 1000000 && ulimit -s 299999  # increase stack size and open file limit, see README_ulimit for details.
-../SARS-CoV-2-freebayes/SARS-CoV-2-merge-variants.sh ../SARS-CoV-2-freebayes/covid19-refseq.fasta
+../SARS-CoV-2-freebayes/SARS-CoV-2-merge-variants.sh /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta
 ```
 
 ### Number of variants per genome
