@@ -4,7 +4,7 @@ This page contains an up-to-date analysis of GISAID genomes until November 30, 2
 The merge is also included (all_seqs_human_GISAID_Nov_30_2020.fasta). 
 
 ## I) Two-Step Full pipeline
-  Using the provided merge file and specifiying full path to covid19-refseq.fasta contained in SARS-CoV-2 repo (as example: /home/user/test/SARS-CoV-2-freebayes/covid19-refseq.fasta), users can obtain a single worldwide VCF with calculated viral frequencies in two steps (3 and 4) after downloading this repository and the GISAID sequences as follows:
+  Using the provided merge file and specifiying full path to covid19-refseq.fasta contained in SARS-CoV-2 repository (as dummy example: /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta), users can obtain a single worldwide VCF with calculated viral frequencies in two steps (3 and 4) after downloading this repository and the GISAID sequences as follows:
 
 ``` 
 # (1) Clone Repository anywhere
@@ -55,25 +55,85 @@ rm logfile_variants_GISAID_freebayes
 logfile_variants_GISAID file contains the GISAID accession along with the number of detected variants.
 
 
-## II) Collecting variants per geographical region
+## II) Collecting variants per geographical region (Nov 2020)
 - By using freebayes we can call variants from GISAID SARS-CoV-2 FASTA genomes and merge these variants in a single VCF containing all sample names. The fasta collections from GISAID are the following:
--  gisaid_Africa_08_03_2020.fasta
--  gisaid_Asia_08_03_2020.fasta
--  gisaid_Europe_08_03_2020.fasta
--  gisaid_North_America_08_03_2020.fasta
--  gisaid_Oceania_08_03_2020.fasta
--  gisaid_South_America_08_03_2020.fasta
--  merged.GISAID.fasta.gz (merge)
+-  Asia_human_GISAID_Nov_30_2020.fasta
+-  Africa_human_GISAID_Nov_30_2020.fasta
+-  Europe_human_GISAID_Nov_30_2020.fasta
+-  North_America_human_GISAID_Nov_30_2020.fasta
+-  South_America_human_GISAID_Nov_30_2020.fasta
+-  Oceania_human_GISAID_Nov_30_2020.fasta
+-  all_seqs_human_GISAID_Nov_30_2020 (merge)
 
-all these fasta files are available for download here: https://usegalaxy.org/u/carlosfarkas/h/sars-cov-2-variants-gisaid-august-03-2020 and can be downloaded with wget: 
+all these fasta files are available for download here: https://usegalaxy.org/u/carlosfarkas/h/human-gisaid-sequences-jan-nov-2020 and can be downloaded with wget: 
 
 ```
-wget -O gisaid_Africa_08_03_2020.fasta.gz https://usegalaxy.org/datasets/bbd44e69cb8906b5df5a9de556b60745/display?to_ext=fasta.gz
-wget -O gisaid_Asia_08_03_2020.fasta.gz https://usegalaxy.org/datasets/bbd44e69cb8906b5c7bff6a669e318dc/display?to_ext=fasta.gz
-wget -O gisaid_Europe_08_03_2020.fasta.gz https://usegalaxy.org/datasets/bbd44e69cb8906b507b027e055bf2df9/display?to_ext=fasta.gz
-wget -O gisaid_North_America_08_03_2020.fasta.gz https://usegalaxy.org/datasets/bbd44e69cb8906b5ee919645a4a97d76/display?to_ext=fasta.gz
-wget -O gisaid_Oceania_08_03_2020.fasta.gz https://usegalaxy.org/datasets/bbd44e69cb8906b5ad62fc70fed0a55b/display?to_ext=fasta.gz
-wget -O gisaid_South_America_08_03_2020.fasta.gz https://usegalaxy.org/datasets/bbd44e69cb8906b5134c7103a63c1db1/display?to_ext=fasta.gz
-wget -O merged.GISAID.fasta.gz https://usegalaxy.org/datasets/bbd44e69cb8906b50b3becb49899ed42/display?to_ext=fasta.gz
+wget -O Africa_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b583093f831b6fb6cf/display?to_ext=fasta
+wget -O Asia_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b584447f682ea46272/display?to_ext=fasta
+wget -O Europe_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b5f609b29fbc5861a5/display?to_ext=fasta
+wget -O North_America_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b50ee3690388e9b6c4/display?to_ext=fasta
+wget -O South_America_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b547c47e721101ca33/display?to_ext=fasta
+wget -O Oceania_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b549c2603dc9322724/display?to_ext=fasta
+```
+Users can execute the pipeline from scratch on sequences from every geographical region including vcftools analysis as depicted here https://github.com/cfarkas/SARS-CoV-2-freebayes/blob/master/README.md#iv-nucleotide-diversity-and-tajimas-d-calculation-per-geographical-region: 
+
+```
+mkdir diversity
+cd ./diversity/
+wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/009/858/895/GCF_009858895.2_ASM985889v3/GCF_009858895.2_ASM985889v3_genomic.gff.gz
+gunzip *
+gffread GCF_009858895.2_ASM985889v3_genomic.gff -T -o SARS-CoV-2.gtf
+git clone https://github.com/cfarkas/SARS-CoV-2-freebayes.git
+samtools faidx ./SARS-CoV-2-freebayes/covid19-refseq.fasta && chmod 755 ./SARS-CoV-2-freebayes/SARS-CoV-2* ./SARS-CoV-2-freebayes/covid19-refseq.fasta*
+
+### Full analysis, using 10 threads 
+
+### Africa                                 
+mkdir GISAID_Africa && cd GISAID_Africa
+wget -O Africa_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b583093f831b6fb6cf/display?to_ext=fasta
+ulimit -n 1000000 && ulimit -s 299999
+../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes.sh Africa_human_GISAID_Nov_30_2020 ../SARS-CoV-2-freebayes/covid19-refseq.fasta 10
+vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out Africa
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --haploid --out Africa
+
+### Asia                                 
+mkdir GISAID_Asia && cd GISAID_Asia
+wget -O Asia_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b584447f682ea46272/display?to_ext=fasta
+ulimit -n 1000000 && ulimit -s 299999
+../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes.sh Asia_human_GISAID_Nov_30_2020.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 10
+vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out Asia
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --haploid --out Asia
+
+### Europe                                 
+mkdir GISAID_Europe && cd GISAID_Europe
+wget -O Europe_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b5f609b29fbc5861a5/display?to_ext=fasta
+ulimit -n 1000000 && ulimit -s 299999
+../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes.sh Europe_human_GISAID_Nov_30_2020.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 10
+vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out Europe
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --haploid --out Europe
+
+### North_America                                
+mkdir GISAID_North_America && cd GISAID_North_America  
+wget -O North_America_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b50ee3690388e9b6c4/display?to_ext=fasta
+ulimit -n 1000000 && ulimit -s 299999
+../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes.sh North_America_human_GISAID_Nov_30_2020.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 10
+vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out North_America
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --haploid --out North_America
+
+### South_America                                
+mkdir GISAID_South_America && cd GISAID_South_America
+wget -O South_America_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b547c47e721101ca33/display?to_ext=fasta
+ulimit -n 1000000 && ulimit -s 299999
+../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes.sh South_America_human_GISAID_Nov_30_2020.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 10
+vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out South_America
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --haploid --out South_America
+
+### Oceania                               
+mkdir GISAID_Oceania && cd GISAID_Oceania
+wget -O Oceania_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b549c2603dc9322724/display?to_ext=fasta
+ulimit -n 1000000 && ulimit -s 299999
+../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes.sh Oceania_human_GISAID_Nov_30_2020.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 10
+vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out Oceania
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --haploid --out Oceania
 ```
  
