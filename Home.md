@@ -92,7 +92,7 @@ samtools faidx ./SARS-CoV-2-freebayes/covid19-refseq.fasta && chmod 755 ./SARS-C
 mkdir GISAID_Africa && cd GISAID_Africa
 wget -O Africa_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b583093f831b6fb6cf/display?to_ext=fasta
 ulimit -n 1000000 && ulimit -s 299999
-../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes.sh Africa_human_GISAID_Nov_30_2020 ../SARS-CoV-2-freebayes/covid19-refseq.fasta 10
+../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes.sh Africa_human_GISAID_Nov_30_2020.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 10
 vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out Africa
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --haploid --out Africa
 
