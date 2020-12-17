@@ -1,9 +1,9 @@
-### Welcome to the SARS-CoV-2-freebayes wiki!
+## Welcome to the SARS-CoV-2-freebayes wiki!
 
 This page contains an up-to-date analysis of GISAID genomes until November 30, 2020 (229116 FASTA sequences), available in GISAID database (https://www.gisaid.org/). GISAID encourages to be aware of metadata and acknowledgements to the submitter laboratories, but currently only accepts downloads of no more than 10000 sequences. For that, we stored these 229116 FASTA sequences including metadata/acknowledgements as chunks of <10000 fasta sequences here: https://usegalaxy.org/u/carlosfarkas/h/human-gisaid-sequences-jan-nov-2020. 
 The merge is also included (all_seqs_human_GISAID_Nov_30_2020.fasta). 
 
-### Two-Step Full pipeline
+## I) Two-Step Full pipeline
   Using the provided merge file and specifiying full path to covid19-refseq.fasta contained in SARS-CoV-2 repo (as example: /home/user/test/SARS-CoV-2-freebayes/covid19-refseq.fasta), users can obtain a single worldwide VCF with calculated viral frequencies in two steps (3 and 4) after downloading this repository and the GISAID sequences as follows:
 
 ``` 
@@ -52,4 +52,28 @@ sed -i 's/.fa.left.vcf//'g logfile_variants_GISAID
 rm logfile_variants_GISAID_freebayes
 ```
 
-logfile_variants_GISAID file contains the GISAID accession along with the number of detected variants. 
+logfile_variants_GISAID file contains the GISAID accession along with the number of detected variants.
+
+
+## II) Collecting variants per geographical region
+- By using freebayes we can call variants from GISAID SARS-CoV-2 FASTA genomes and merge these variants in a single VCF containing all sample names. The fasta collections from GISAID are the following:
+-  gisaid_Africa_08_03_2020.fasta
+-  gisaid_Asia_08_03_2020.fasta
+-  gisaid_Europe_08_03_2020.fasta
+-  gisaid_North_America_08_03_2020.fasta
+-  gisaid_Oceania_08_03_2020.fasta
+-  gisaid_South_America_08_03_2020.fasta
+-  merged.GISAID.fasta.gz (merge)
+
+all these fasta files are available for download here: https://usegalaxy.org/u/carlosfarkas/h/sars-cov-2-variants-gisaid-august-03-2020 and can be downloaded with wget: 
+
+```
+wget -O gisaid_Africa_08_03_2020.fasta.gz https://usegalaxy.org/datasets/bbd44e69cb8906b5df5a9de556b60745/display?to_ext=fasta.gz
+wget -O gisaid_Asia_08_03_2020.fasta.gz https://usegalaxy.org/datasets/bbd44e69cb8906b5c7bff6a669e318dc/display?to_ext=fasta.gz
+wget -O gisaid_Europe_08_03_2020.fasta.gz https://usegalaxy.org/datasets/bbd44e69cb8906b507b027e055bf2df9/display?to_ext=fasta.gz
+wget -O gisaid_North_America_08_03_2020.fasta.gz https://usegalaxy.org/datasets/bbd44e69cb8906b5ee919645a4a97d76/display?to_ext=fasta.gz
+wget -O gisaid_Oceania_08_03_2020.fasta.gz https://usegalaxy.org/datasets/bbd44e69cb8906b5ad62fc70fed0a55b/display?to_ext=fasta.gz
+wget -O gisaid_South_America_08_03_2020.fasta.gz https://usegalaxy.org/datasets/bbd44e69cb8906b5134c7103a63c1db1/display?to_ext=fasta.gz
+wget -O merged.GISAID.fasta.gz https://usegalaxy.org/datasets/bbd44e69cb8906b50b3becb49899ed42/display?to_ext=fasta.gz
+```
+ 
