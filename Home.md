@@ -106,7 +106,6 @@ vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --haploid --out Asia
 
 ### Europe (applying two-step pipeline sinces seqs>100000. Provide your full path to covid19-refseq.fasta)                                
 mkdir GISAID_Europe && cd GISAID_Europe
-
 git clone https://github.com/cfarkas/SARS-CoV-2-freebayes.git
 samtools faidx ./SARS-CoV-2-freebayes/covid19-refseq.fasta && chmod 755 ./SARS-CoV-2-freebayes/SARS-CoV-2* ./SARS-CoV-2-freebayes/covid19-refseq.fasta*
 wget -O Europe_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b5f609b29fbc5861a5/display?to_ext=fasta
@@ -125,6 +124,7 @@ ulimit -n 1000000 && ulimit -s 299999  # increase stack size and open file limit
 # vcftools calculations
 vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out Europe
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --haploid --out Europe
+cd ..
 cd ..
 
 ### North_America                                
