@@ -111,8 +111,8 @@ git clone https://github.com/cfarkas/SARS-CoV-2-freebayes.git
 samtools faidx ./SARS-CoV-2-freebayes/covid19-refseq.fasta && chmod 755 ./SARS-CoV-2-freebayes/SARS-CoV-2* ./SARS-CoV-2-freebayes/covid19-refseq.fasta*
 wget -O Europe_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b5f609b29fbc5861a5/display?to_ext=fasta
 pyfasta split -n 2 Europe_human_GISAID_Nov_30_2020.fasta && gzip Europe_human_GISAID_Nov_30_2020.fasta && rm *.fasta.flat *.fasta.gdx
+# two-step pipeline
 ulimit -n 1000000 && ulimit -s 299999
-
 for fasta in *.fasta; do
 ./SARS-CoV-2-freebayes/SARS-CoV-2-processing-fasta.sh ${fasta} /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta 10
 done
@@ -122,7 +122,7 @@ cp ./Europe_human_GISAID_Nov_30_2020.1.fasta.split/*vcf ./Europe_variants/
 cd Europe_variants
 ulimit -n 1000000 && ulimit -s 299999  # increase stack size and open file limit, see README_ulimit for details.
 ../SARS-CoV-2-freebayes/SARS-CoV-2-merge-variants.sh /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta
-
+# vcftools calculations
 vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out Europe
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --haploid --out Europe
 cd ..
