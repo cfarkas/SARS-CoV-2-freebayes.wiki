@@ -93,9 +93,9 @@ mkdir GISAID_Africa && cd GISAID_Africa
 wget -O Africa_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b583093f831b6fb6cf/display?to_ext=fasta
 ulimit -n 1000000 && ulimit -s 299999
 ../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes.sh Africa_human_GISAID_Nov_30_2020.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 10
-vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out Africa.100  # 100 bp sliding window
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --haploid --out Africa.100    # 100 bp sliding window
+vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out Africa.50    # 50 bp sliding window
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out Africa.50      # 50 bp sliding window
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 10 --haploid --out Africa.10      # 10 bp sliding window
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 1 --haploid --out Africa.1        # 1 bp sliding window
 cd ..
 
@@ -104,9 +104,9 @@ mkdir GISAID_Asia && cd GISAID_Asia
 wget -O Asia_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b584447f682ea46272/display?to_ext=fasta
 ulimit -n 1000000 && ulimit -s 299999
 ../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes.sh Asia_human_GISAID_Nov_30_2020.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 10
-vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out Asia.100  # 100 bp sliding window
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --haploid --out Asia.100    # 100 bp sliding window
+vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out Asia.50    # 50 bp sliding window
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out Asia.50      # 50 bp sliding window
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 10 --haploid --out Asia.10      # 10 bp sliding window
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 1 --haploid --out Asia.1        # 1 bp sliding window
 cd ..
 
@@ -115,9 +115,9 @@ mkdir GISAID_North_America && cd GISAID_North_America
 wget -O North_America_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b50ee3690388e9b6c4/display?to_ext=fasta
 ulimit -n 1000000 && ulimit -s 299999
 ../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes.sh North_America_human_GISAID_Nov_30_2020.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 10
-vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out North_America.100  # 100 bp sliding window
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --haploid --out North_America.100    # 100 bp sliding window
+vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out North_America.50    # 50 bp sliding window
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out North_America.50      # 50 bp sliding window
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 10 --haploid --out North_America.10      # 10 bp sliding window
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 1 --haploid --out North_America.1        # 1 bp sliding window
 cd ..
 
@@ -126,9 +126,9 @@ mkdir GISAID_South_America && cd GISAID_South_America
 wget -O South_America_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b547c47e721101ca33/display?to_ext=fasta
 ulimit -n 1000000 && ulimit -s 299999
 ../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes.sh South_America_human_GISAID_Nov_30_2020.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 10
-vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out South_America.100  # 100 bp sliding window
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --haploid --out South_America.100    # 100 bp sliding window
+vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out South_America.50    # 50 bp sliding window
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out South_America.50      # 50 bp sliding window
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 10 --haploid --out South_America.10      # 10 bp sliding window
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 1 --haploid --out South_America.1        # 1 bp sliding window
 cd ..
 
@@ -137,9 +137,9 @@ mkdir GISAID_Oceania && cd GISAID_Oceania
 wget -O Oceania_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b549c2603dc9322724/display?to_ext=fasta
 ulimit -n 1000000 && ulimit -s 299999
 ../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes.sh Oceania_human_GISAID_Nov_30_2020.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 10
-vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out Oceania.100  # 100 bp sliding window
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --haploid --out Oceania.100    # 100 bp sliding window
+vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out Oceania.50    # 50 bp sliding window
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out Oceania.50      # 50 bp sliding window
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 10 --haploid --out Oceania.10      # 10 bp sliding window
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 1 --haploid --out Oceania.1        # 1 bp sliding window
 cd ..
 ```
@@ -166,13 +166,12 @@ ulimit -n 1000000 && ulimit -s 299999  # increase stack size and open file limit
 ../SARS-CoV-2-freebayes/SARS-CoV-2-merge-variants.sh /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta
 
 # Nucleotide diversity
-vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out Europe.100  # 100 bp sliding window
+vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out Europe.50  # 50 bp sliding window
 
 # Tajima's D. This test will fail with >60000 samples. Short solution: donwsample individuals, retaining the same number of variants in the merge:
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --max-indv 10000 --haploid --out Europe.10000  # 100 bp sliding window
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --max-indv 20000 --haploid --out Europe.20000  # 100 bp sliding window
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --max-indv 30000 --haploid --out Europe.30000  # 100 bp sliding window
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --max-indv 40000 --haploid --out Europe.40000  # 100 bp sliding window
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --max-indv 50000 --haploid --out Europe.50000  # 100 bp sliding window
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --max-indv 60000 --haploid --out Europe.60000  # 100 bp sliding window
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --max-indv 10000 --haploid --out Europe.10000  # 50 bp sliding window
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --max-indv 20000 --haploid --out Europe.20000  # 50 bp sliding window
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --max-indv 30000 --haploid --out Europe.30000  # 50 bp sliding window
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --max-indv 40000 --haploid --out Europe.40000  # 50 bp sliding window
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --max-indv 50000 --haploid --out Europe.50000  # 50 bp sliding window
 ```
