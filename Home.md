@@ -166,7 +166,7 @@ ulimit -n 1000000 && ulimit -s 299999  # increase stack size and open file limit
 ../SARS-CoV-2-freebayes/SARS-CoV-2-merge-variants.sh /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta
 
 # Nucleotide diversity
-vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out Europe
+vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out Europe.100  # 100 bp sliding window
 
 # Tajima's D. This test will fail with >60000 samples. Short solution: donwsample individuals, retaining the same number of variants in the merge:
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --max-indv 10000 --haploid --out Europe.10000  # 100 bp sliding window
