@@ -94,7 +94,6 @@ wget -O Africa_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd
 ulimit -n 1000000 && ulimit -s 299999
 ../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes.sh Africa_human_GISAID_Nov_30_2020.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 10
 vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out Africa
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --haploid --out Africa
 
 ### Asia                                 
 mkdir GISAID_Asia && cd GISAID_Asia
@@ -102,7 +101,6 @@ wget -O Asia_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44
 ulimit -n 1000000 && ulimit -s 299999
 ../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes.sh Asia_human_GISAID_Nov_30_2020.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 10
 vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out Asia
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --haploid --out Asia
 
 ### Europe (applying two-step pipeline sinces seqs>100000. Provide your full path to covid19-refseq.fasta)                                
 mkdir GISAID_Europe && cd GISAID_Europe
@@ -123,7 +121,6 @@ ulimit -n 1000000 && ulimit -s 299999  # increase stack size and open file limit
 ../SARS-CoV-2-freebayes/SARS-CoV-2-merge-variants.sh /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta
 # vcftools calculations
 vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out Europe
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --haploid --out Europe
 cd ..
 cd ..
 
@@ -133,7 +130,6 @@ wget -O North_America_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datas
 ulimit -n 1000000 && ulimit -s 299999
 ../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes.sh North_America_human_GISAID_Nov_30_2020.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 10
 vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out North_America
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --haploid --out North_America
 
 ### South_America                                
 mkdir GISAID_South_America && cd GISAID_South_America
@@ -141,7 +137,6 @@ wget -O South_America_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datas
 ulimit -n 1000000 && ulimit -s 299999
 ../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes.sh South_America_human_GISAID_Nov_30_2020.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 10
 vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out South_America
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --haploid --out South_America
 
 ### Oceania                               
 mkdir GISAID_Oceania && cd GISAID_Oceania
@@ -149,6 +144,5 @@ wget -O Oceania_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bb
 ulimit -n 1000000 && ulimit -s 299999
 ../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes.sh Oceania_human_GISAID_Nov_30_2020.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 10
 vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out Oceania
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --haploid --out Oceania
 ```
  
