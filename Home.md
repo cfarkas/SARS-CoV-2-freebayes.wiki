@@ -168,7 +168,7 @@ ulimit -n 1000000 && ulimit -s 299999  # increase stack size and open file limit
 # Nucleotide diversity
 vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out Europe
 
-# Tajimas'D. This test will fail with >70000 samples. Short solution: donwsample individuals, retaining the same number of variants in the merge:
+# Tajima's D. This test will fail with >60000 samples. Short solution: donwsample individuals, retaining the same number of variants in the merge:
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --max-indv 10000 --haploid --out Europe.10000  # 100 bp sliding window
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --max-indv 20000 --haploid --out Europe.20000  # 100 bp sliding window
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --max-indv 30000 --haploid --out Europe.30000  # 100 bp sliding window
