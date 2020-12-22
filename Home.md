@@ -139,7 +139,7 @@ samtools faidx ./SARS-CoV-2-freebayes/covid19-refseq.fasta && chmod 755 ./SARS-C
 wget -O Europe_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b5f609b29fbc5861a5/display?to_ext=fasta
 pyfasta split -n 2 Europe_human_GISAID_Nov_30_2020.fasta && gzip Europe_human_GISAID_Nov_30_2020.fasta && rm *.fasta.flat *.fasta.gdx
 
-# two-step pipeline. Provide full path to covid19-refseq.fasta in SARS-CoV-2-freebayes folder. 
+# two-step pipeline. Provide full path to covid19-refseq.fasta in SARS-CoV-2-freebayes repo folder. 
 ulimit -n 1000000 && ulimit -s 299999
 for fasta in *.fasta; do
 ./SARS-CoV-2-freebayes/SARS-CoV-2-processing-fasta.sh ${fasta} /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta 10
