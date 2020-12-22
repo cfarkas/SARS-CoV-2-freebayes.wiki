@@ -129,7 +129,8 @@ vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out Oceania
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --haploid --out Oceania
 cd ..
 ```
-### Europe case. Until November 30, 2020, 145884 samples from Europe were submitted to GISAID database. Due the large amount of samples, we will split these fasta sequences in two and then, we will apply the two-step pipeline to process all variants. After this, we can calculate π and Tajima's D. Inside the diversity folder, do:  
+### Europe case. 
+Until November 30, 2020, 145884 samples from Europe were submitted to GISAID database. Due the large amount of samples, we will split these fasta sequences in two and then, we will apply the two-step pipeline to process all variants. After this, we can calculate π and Tajima's D. Inside the previous created diversity folder, do:  
  
 ```                              
 mkdir GISAID_Europe && cd GISAID_Europe
