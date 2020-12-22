@@ -130,13 +130,13 @@ vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --haploid --out Oceania
 cd ..
 ```
 ### Europe case. Until November 30, 2020, 145884 samples from Europe were submitted to GISAID database. Due the large amount of samples, we will split these fasta sequences in two and then, we will apply the two-step pipeline to process all variants. After this, we can calculate π and Tajima's D. Inside the diversity folder, do:  
-                              
+ 
+```                              
 mkdir GISAID_Europe && cd GISAID_Europe
 git clone https://github.com/cfarkas/SARS-CoV-2-freebayes.git
 samtools faidx ./SARS-CoV-2-freebayes/covid19-refseq.fasta && chmod 755 ./SARS-CoV-2-freebayes/SARS-CoV-2* ./SARS-CoV-2-freebayes/covid19-refseq.fasta*
 wget -O Europe_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b5f609b29fbc5861a5/display?to_ext=fasta
 pyfasta split -n 2 Europe_human_GISAID_Nov_30_2020.fasta && gzip Europe_human_GISAID_Nov_30_2020.fasta && rm *.fasta.flat *.fasta.gdx
-
 
 # two-step pipeline. Provide full path to covid19-refseq.fasta in SARS-CoV-2-freebayes folder. 
 ulimit -n 1000000 && ulimit -s 299999
