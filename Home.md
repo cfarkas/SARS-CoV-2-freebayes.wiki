@@ -75,7 +75,7 @@ wget -O North_America_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datas
 wget -O South_America_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b547c47e721101ca33/display?to_ext=fasta
 wget -O Oceania_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b549c2603dc9322724/display?to_ext=fasta
 ```
-Users can execute the pipeline from scratch on sequences from every geographical region including vcftools analysis as depicted here https://github.com/cfarkas/SARS-CoV-2-freebayes/blob/master/README.md#iv-nucleotide-diversity-and-tajimas-d-calculation-per-geographical-region: 
+Users can execute the pipeline from scratch on sequences from every geographical region including vcftools analysis as depicted here https://github.com/cfarkas/SARS-CoV-2-freebayes#iv-nucleotide-diversity-calculation-per-geographical-region: 
 
 ```
 mkdir diversity
