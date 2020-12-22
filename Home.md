@@ -75,7 +75,7 @@ wget -O North_America_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datas
 wget -O South_America_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b547c47e721101ca33/display?to_ext=fasta
 wget -O Oceania_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b549c2603dc9322724/display?to_ext=fasta
 ```
-Users can execute the pipeline from scratch on sequences from every geographical region including vcftools analysis as depicted here https://github.com/cfarkas/SARS-CoV-2-freebayes#iv-nucleotide-diversity-calculation-per-geographical-region: 
+Users can execute the pipeline from scratch on sequences from every geographical region including vcftools analysis as depicted here https://github.com/cfarkas/SARS-CoV-2-freebayes#iv-nucleotide-diversity-and-tajimas-d-test-calculation-per-geographical-region: 
 
 ```
 mkdir diversity
@@ -104,37 +104,6 @@ ulimit -n 1000000 && ulimit -s 299999
 vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out Asia
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --haploid --out Asia
 
-### Europe (applying two-step pipeline sinces seqs>100000. Provide your full path to covid19-refseq.fasta)                                
-mkdir GISAID_Europe && cd GISAID_Europe
-git clone https://github.com/cfarkas/SARS-CoV-2-freebayes.git
-samtools faidx ./SARS-CoV-2-freebayes/covid19-refseq.fasta && chmod 755 ./SARS-CoV-2-freebayes/SARS-CoV-2* ./SARS-CoV-2-freebayes/covid19-refseq.fasta*
-wget -O Europe_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b5f609b29fbc5861a5/display?to_ext=fasta
-pyfasta split -n 2 Europe_human_GISAID_Nov_30_2020.fasta && gzip Europe_human_GISAID_Nov_30_2020.fasta && rm *.fasta.flat *.fasta.gdx
-# two-step pipeline
-ulimit -n 1000000 && ulimit -s 299999
-for fasta in *.fasta; do
-./SARS-CoV-2-freebayes/SARS-CoV-2-processing-fasta.sh ${fasta} /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta 10
-done
-mkdir Europe_variants
-cp ./Europe_human_GISAID_Nov_30_2020.0.fasta.split/*vcf ./Europe_variants/
-cp ./Europe_human_GISAID_Nov_30_2020.1.fasta.split/*vcf ./Europe_variants/
-cd Europe_variants
-ulimit -n 1000000 && ulimit -s 299999  # increase stack size and open file limit, see README_ulimit for details.
-../SARS-CoV-2-freebayes/SARS-CoV-2-merge-variants.sh /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta
-
-# Nucleotide diversity
-vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out Europe
-
-# Tajimas'D. This test will fail with >70000 samples. Short solution: donwsample individuals as follows, retaining the same number of variants: 
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --max-indv 10000 --haploid --out Europe.10000
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --max-indv 20000 --haploid --out Europe.20000
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --max-indv 30000 --haploid --out Europe.30000
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --max-indv 40000 --haploid --out Europe.40000
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --max-indv 50000 --haploid --out Europe.50000
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --max-indv 60000 --haploid --out Europe.60000
-cd ..
-cd ..
-
 ### North_America                                
 mkdir GISAID_North_America && cd GISAID_North_America  
 wget -O North_America_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b50ee3690388e9b6c4/display?to_ext=fasta
@@ -158,5 +127,37 @@ ulimit -n 1000000 && ulimit -s 299999
 ../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes.sh Oceania_human_GISAID_Nov_30_2020.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 10
 vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out Oceania
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --haploid --out Oceania
+cd ..
 ```
- 
+### Europe case. Until November 30, 2020, 145884 samples from Europe were submitted to GISAID database. Due the large amount of samples, we will split these fasta sequences in two and then, we will apply the two-step pipeline to process all variants. After this, we can calculate π and Tajima's D. Inside the diversity folder, do:  
+                              
+mkdir GISAID_Europe && cd GISAID_Europe
+git clone https://github.com/cfarkas/SARS-CoV-2-freebayes.git
+samtools faidx ./SARS-CoV-2-freebayes/covid19-refseq.fasta && chmod 755 ./SARS-CoV-2-freebayes/SARS-CoV-2* ./SARS-CoV-2-freebayes/covid19-refseq.fasta*
+wget -O Europe_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b5f609b29fbc5861a5/display?to_ext=fasta
+pyfasta split -n 2 Europe_human_GISAID_Nov_30_2020.fasta && gzip Europe_human_GISAID_Nov_30_2020.fasta && rm *.fasta.flat *.fasta.gdx
+
+
+# two-step pipeline. Provide full path to covid19-refseq.fasta in SARS-CoV-2-freebayes folder. 
+ulimit -n 1000000 && ulimit -s 299999
+for fasta in *.fasta; do
+./SARS-CoV-2-freebayes/SARS-CoV-2-processing-fasta.sh ${fasta} /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta 10
+done
+mkdir Europe_variants
+cp ./Europe_human_GISAID_Nov_30_2020.0.fasta.split/*vcf ./Europe_variants/
+cp ./Europe_human_GISAID_Nov_30_2020.1.fasta.split/*vcf ./Europe_variants/
+cd Europe_variants
+ulimit -n 1000000 && ulimit -s 299999  # increase stack size and open file limit, see README_ulimit for details.
+../SARS-CoV-2-freebayes/SARS-CoV-2-merge-variants.sh /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta
+
+# Nucleotide diversity
+vcftools --vcf merged.GISAID.AF.vcf --window-pi 100 --haploid --out Europe
+
+# Tajimas'D. This test will fail with >70000 samples. Short solution: donwsample individuals, retaining the same number of variants in the merge, as follows: 
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --max-indv 10000 --haploid --out Europe.10000
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --max-indv 20000 --haploid --out Europe.20000
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --max-indv 30000 --haploid --out Europe.30000
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --max-indv 40000 --haploid --out Europe.40000
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --max-indv 50000 --haploid --out Europe.50000
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 100 --max-indv 60000 --haploid --out Europe.60000
+```
