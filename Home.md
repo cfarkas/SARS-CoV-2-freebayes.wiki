@@ -173,7 +173,7 @@ awk '{print $1"\t"$3"\t"$4"\t"$5}' Africa.50.windowed.pi > Africa.50.subset.wind
 join -j 2 <(sort -k2 Africa.50.subset.windowed.pi) <(sort -k2 Africa.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
 sort -k1 -n joined > Africa.50.pi.D && rm joined Africa.50.subset.windowed.pi
 ```  
-Africa.50.pi.D resulting file contains π and Tajima's D values by bin and can be plotted in R as follows:
+Africa.50.pi.D resulting file contains π and Tajima's D values by bin and can be plotted in any sofware for further study. In R:
 ```
 R
 # install.packages("ggplot2")
