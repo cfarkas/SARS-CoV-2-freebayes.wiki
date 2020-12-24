@@ -165,3 +165,28 @@ vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --max-indv 30000 --haploid --ou
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --max-indv 40000 --haploid --out Europe.40000  # 50 bp sliding window
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --max-indv 50000 --haploid --out Europe.50000  # 50 bp sliding window
 ```
+
+## III) π versus Tajima's D values per bin
+50 bp bins containing π and Tajima's D values can be joined by bin for plotting purposes, as depicted here: https://doi.org/10.1016/j.tig.2006.06.005.  As example for Africa π and Tajima's D values:
+```  
+awk '{print $1"\t"$3"\t"$4"\t"$5}' Africa.50.windowed.pi > Africa.50.subset.windowed.pi
+join -j 2 <(sort -k2 Africa.50.subset.windowed.pi) <(sort -k2 Africa.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
+sort -k1 -n joined > Africa.50.pi.D && rm joined Africa.50.subset.windowed.pi
+```  
+Africa.50.pi.D resulting file contains π and Tajima's D values by bin and can be plotted in R as follows:
+```
+R
+# install.packages("ggplot2")
+library(ggplot2)
+data1<-read.table("Africa.50.pi.D", header=F, row.names = 1)
+names(data1)[names(data1) == "V2"] <- "nucleotide_diversity"
+names(data1)[names(data1) == "V3"] <- "D"
+pdf("pi_tajima.pdf")
+gg <- ggplot(data1, aes(x=nucleotide_diversity, y=D))+
+geom_point()+
+  geom_hline(yintercept=-2.039, linetype="dashed", color = "red")+
+  geom_hline(yintercept=-0.9652, linetype="dashed", color = "red")
+plot(gg)
+dev.off()
+```
+points above and under 95% confidence red intervals are interesting outliers for further study. 
