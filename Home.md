@@ -173,7 +173,7 @@ awk '{print $1"\t"$3"\t"$4"\t"$5}' Africa.50.windowed.pi > Africa.50.subset.wind
 join -j 2 <(sort -k2 Africa.50.subset.windowed.pi) <(sort -k2 Africa.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
 sort -k1 -n joined > Africa.50.pi.D && rm joined Africa.50.subset.windowed.pi
 ```  
-Africa.50.pi.D resulting file contains π and Tajima's D values by bin and can be plotted in any sofware for further study. In R:
+Africa.50.pi.D resulting file contains π and Tajima's D values by bin and can be plotted in any sofware. In R:
 ```
 R
 # install.packages("ggplot2")
@@ -184,9 +184,9 @@ names(data1)[names(data1) == "V3"] <- "D"
 pdf("pi_tajima.pdf")
 gg <- ggplot(data1, aes(x=nucleotide_diversity, y=D))+
 geom_point()+
-  geom_hline(yintercept=-2.039, linetype="dashed", color = "red")+
-  geom_hline(yintercept=-0.9652, linetype="dashed", color = "red")
+  geom_hline(yintercept=-2.039, linetype="dashed", color = "red")+  # 95% interval of D column
+  geom_hline(yintercept=-0.9652, linetype="dashed", color = "red")  # 95% interval of D column
 plot(gg)
 dev.off()
 ```
-points above and under 95% confidence red intervals are interesting outliers for further study. 
+points above and under 95% confidence red intervals in pi_tajima.pdf file are interesting outliers for further study. 
