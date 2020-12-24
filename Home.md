@@ -178,7 +178,10 @@ Africa.50.pi.D resulting file contains π and Tajima's D values by bin and can b
 R
 # install.packages("ggplot2")
 library(ggplot2)
-data1<-read.table("Africa.50.pi.D", header=F, row.names = 1)
+# install.packages("ggrepel")
+library(ggrepel)
+
+data1<-read.table("Africa.50.pi.D", header=F)
 names(data1)[names(data1) == "V2"] <- "nucleotide_diversity"
 names(data1)[names(data1) == "V3"] <- "D"
 pdf("pi_tajima.pdf")
@@ -186,6 +189,25 @@ gg <- ggplot(data1, aes(x=nucleotide_diversity, y=D))+
 geom_point()+
   geom_hline(yintercept=-2.039, linetype="dashed", color = "red")+  # 95% interval of D column
   geom_hline(yintercept=-0.9652, linetype="dashed", color = "red")  # 95% interval of D column
+### geom_label_repel
+gg + 
+  geom_label_repel(aes(label = V1),
+                  data          = subset(data1, D > -0.9652),
+                  size          = 2.5,
+                  box.padding   = 0.4,
+                  point.padding = 0.4,
+                  segment.size  = 0.4,
+                  segment.color = "grey50",
+                  direction     = "x") +
+  geom_label_repel(aes(label = V1),
+                  data         = subset(data1, D < -2.039),
+                  size          = 2.5,
+                  box.padding   = 0.4,
+                  point.padding = 0.4,
+                  segment.size  = 0.4,
+                  segment.color = "grey50",
+                  direction     = "x") +
+  theme_classic(base_size = 16)
 plot(gg)
 dev.off()
 ```
