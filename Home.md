@@ -199,7 +199,7 @@ awk '{print $1"\t"$3"\t"$4"\t"$5}' Oceania.50.windowed.pi > Oceania.50.subset.wi
 join -j 2 <(sort -k2 Oceania.50.subset.windowed.pi) <(sort -k2 Oceania.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
 sort -k1 -n joined > Oceania.50.pi.D && rm joined Oceania.50.subset.windowed.pi
 ```  
-*.50.pi.D resulting files contains π and Tajima's D values by bin and can be plotted in any sofware. As example for Africa.50.pi.D, in R:
+Files ended in "50.pi.D" contains π and Tajima's D values by bin and can be plotted in any sofware. As example for Africa.50.pi.D, in R:
 ```
 R
 # install.packages("ggplot2")
