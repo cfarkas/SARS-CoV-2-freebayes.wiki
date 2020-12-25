@@ -134,7 +134,7 @@ vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out Oceania.50     
 cd ..
 ```
 ### Europe case. 
-Until November 30, 2020, 145884 samples from Europe were submitted to GISAID database. Due the large amount of samples, we will split these fasta sequences in two and then, we will apply the two-step pipeline to process all variants. After this, we can calculate π and Tajima's D. Providing full path to covid19-refseq.fasta, from scracth, do:  
+Until November 30, 2020, 145884 samples from Europe were submitted to GISAID database. Due the large amount of samples, we will split these fasta sequences in two chunks and then, we will apply the two-step pipeline to process all variants. After this, we can calculate π and Tajima's D. Using the two-step pipeline, it is important to provide full path to covid19-refseq.fasta. From scracth, do:  
  
 ```                              
 mkdir GISAID_Europe && cd GISAID_Europe
