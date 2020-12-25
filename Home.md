@@ -167,13 +167,39 @@ vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --max-indv 50000 --haploid --ou
 ```
 
 ## III) π versus Tajima's D values per bin
-50 bp bins containing π and Tajima's D values can be joined by bin for plotting purposes, as depicted here: https://doi.org/10.1016/j.tig.2006.06.005.  As example for Africa π and Tajima's D values:
+50 bp bins containing π and Tajima's D values can be joined by bin for plotting purposes, as depicted here: https://doi.org/10.1016/j.tig.2006.06.005.  As example for π and Tajima's D values in every geographical region:
 ```  
+# Africa
 awk '{print $1"\t"$3"\t"$4"\t"$5}' Africa.50.windowed.pi > Africa.50.subset.windowed.pi
 join -j 2 <(sort -k2 Africa.50.subset.windowed.pi) <(sort -k2 Africa.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
 sort -k1 -n joined > Africa.50.pi.D && rm joined Africa.50.subset.windowed.pi
+
+# Asia
+awk '{print $1"\t"$3"\t"$4"\t"$5}' Asia.50.windowed.pi > Asia.50.subset.windowed.pi
+join -j 2 <(sort -k2 Asia.50.subset.windowed.pi) <(sort -k2 Asia.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
+sort -k1 -n joined > Asia.50.pi.D && rm joined Asia.50.subset.windowed.pi
+
+# Europe
+awk '{print $1"\t"$3"\t"$4"\t"$5}' Europe.50.windowed.pi > Europe.50.subset.windowed.pi
+join -j 2 <(sort -k2 Europe.50.subset.windowed.pi) <(sort -k2 Europe.50000.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
+sort -k1 -n joined > Europe.50.pi.D && rm joined Europe.50.subset.windowed.pi
+
+# North_America
+awk '{print $1"\t"$3"\t"$4"\t"$5}' North_America.50.windowed.pi > North_America.50.subset.windowed.pi
+join -j 2 <(sort -k2 North_America.50.subset.windowed.pi) <(sort -k2 North_America.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
+sort -k1 -n joined > North_America.50.pi.D && rm joined North_America.50.subset.windowed.pi
+
+# South_America
+awk '{print $1"\t"$3"\t"$4"\t"$5}' South_America.50.windowed.pi > South_America.50.subset.windowed.pi
+join -j 2 <(sort -k2 South_America.50.subset.windowed.pi) <(sort -k2 South_America.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
+sort -k1 -n joined > South_America.50.pi.D && rm joined South_America.50.subset.windowed.pi
+
+# Oceania
+awk '{print $1"\t"$3"\t"$4"\t"$5}' Oceania.50.windowed.pi > Oceania.50.subset.windowed.pi
+join -j 2 <(sort -k2 Oceania.50.subset.windowed.pi) <(sort -k2 Oceania.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
+sort -k1 -n joined > Oceania.50.pi.D && rm joined Oceania.50.subset.windowed.pi
 ```  
-Africa.50.pi.D resulting file contains π and Tajima's D values by bin and can be plotted in any sofware. In R:
+*.50.pi.D resulting files contains π and Tajima's D values by bin and can be plotted in any sofware. As example for Africa.50.pi.D, in R:
 ```
 R
 # install.packages("ggplot2")
