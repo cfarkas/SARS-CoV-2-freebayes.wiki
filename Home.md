@@ -56,7 +56,7 @@ logfile_variants_GISAID file contains the GISAID accession along with the number
 
 
 ## II) Collecting variants per geographical region (Nov 2020)
-- By using freebayes we can call variants from GISAID SARS-CoV-2 FASTA genomes and merge these variants in a single VCF containing all sample names. The fasta collections from GISAID are the following:
+- By using freebayes we can call variants from GISAID SARS-CoV-2 FASTA genomes and merge these variants in a single VCF containing all sample names. The fasta collections from GISAID per geographical region are the following:
 -  Asia_human_GISAID_Nov_30_2020.fasta
 -  Africa_human_GISAID_Nov_30_2020.fasta
 -  Europe_human_GISAID_Nov_30_2020.fasta
@@ -65,7 +65,7 @@ logfile_variants_GISAID file contains the GISAID accession along with the number
 -  Oceania_human_GISAID_Nov_30_2020.fasta
 -  all_seqs_human_GISAID_Nov_30_2020 (merge)
 
-all these fasta files are available for download here: https://usegalaxy.org/u/carlosfarkas/h/human-gisaid-sequences-jan-nov-2020 and can be downloaded with wget: 
+all these fasta files are available for download here: https://usegalaxy.org/u/carlosfarkas/h/human-gisaid-sequences-jan-nov-2020 and can be downloaded with wget as follows: 
 
 ```
 wget -O Africa_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b583093f831b6fb6cf/display?to_ext=fasta
@@ -75,7 +75,7 @@ wget -O North_America_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datas
 wget -O South_America_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b547c47e721101ca33/display?to_ext=fasta
 wget -O Oceania_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b549c2603dc9322724/display?to_ext=fasta
 ```
-Users can execute the pipeline from scratch on sequences from every geographical region including vcftools analysis as depicted here https://github.com/cfarkas/SARS-CoV-2-freebayes#iv-nucleotide-diversity-and-tajimas-d-test-calculation-per-geographical-region: 
+Users can execute the pipeline from scratch including vcftools analysis on every geographical region as depicted here https://github.com/cfarkas/SARS-CoV-2-freebayes#iv-nucleotide-diversity-and-tajimas-d-test-calculation-per-geographical-region. Inside a folder called "diversity":
 
 ```
 mkdir diversity
@@ -134,7 +134,7 @@ vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out Oceania.50     
 cd ..
 ```
 ### Europe case. 
-Until November 30, 2020, 145884 samples from Europe were submitted to GISAID database. Due the large amount of samples, we will split these fasta sequences in two and then, we will apply the two-step pipeline to process all variants. After this, we can calculate π and Tajima's D. Inside the previous created diversity folder, do:  
+Until November 30, 2020, 145884 samples from Europe were submitted to GISAID database. Due the large amount of samples, we will split these fasta sequences in two and then, we will apply the two-step pipeline to process all variants. After this, we can calculate π and Tajima's D. Inside "diversity" folder, do:  
  
 ```                              
 mkdir GISAID_Europe && cd GISAID_Europe
