@@ -79,7 +79,7 @@ Users can execute the pipeline from scratch including vcftools analysis on every
 
 ```
 mkdir diversity
-cd ./diversity/
+cd diversity
 wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/009/858/895/GCF_009858895.2_ASM985889v3/GCF_009858895.2_ASM985889v3_genomic.gff.gz
 gunzip *
 gffread GCF_009858895.2_ASM985889v3_genomic.gff -T -o SARS-CoV-2.gtf
@@ -134,7 +134,7 @@ vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out Oceania.50     
 cd ..
 ```
 ### Europe case. 
-Until November 30, 2020, 145884 samples from Europe were submitted to GISAID database. Due the large amount of samples, we will split these fasta sequences in two and then, we will apply the two-step pipeline to process all variants. After this, we can calculate π and Tajima's D. Inside "diversity" folder, do:  
+Until November 30, 2020, 145884 samples from Europe were submitted to GISAID database. Due the large amount of samples, we will split these fasta sequences in two and then, we will apply the two-step pipeline to process all variants. After this, we can calculate π and Tajima's D. Providing full path to covid19-refseq.fasta, from scracth, do:  
  
 ```                              
 mkdir GISAID_Europe && cd GISAID_Europe
