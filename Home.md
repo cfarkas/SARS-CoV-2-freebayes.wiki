@@ -7,7 +7,7 @@ The merge is also included (all_seqs_human_GISAID_Nov_30_2020.fasta).
   Using the provided merge file and specifiying full path to covid19-refseq.fasta contained in SARS-CoV-2 repository (as dummy example: /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta), users can obtain a single worldwide VCF with calculated viral frequencies in two steps (3 and 4) after downloading this repository and the GISAID sequences as follows:
 
 ``` 
-# (1) Clone Repository anywhere
+# (1) Clone Repository
 git clone https://github.com/cfarkas/SARS-CoV-2-freebayes.git
 samtools faidx ./SARS-CoV-2-freebayes/covid19-refseq.fasta && chmod 755 ./SARS-CoV-2-freebayes/SARS-CoV-2* ./SARS-CoV-2-freebayes/covid19-refseq.fasta*
 
