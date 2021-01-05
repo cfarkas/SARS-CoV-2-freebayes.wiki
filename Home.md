@@ -30,6 +30,7 @@ cd all_variants
 ulimit -n 1000000 && ulimit -s 299999  # increase stack size and open file limit, see README_ulimit for details.
 ../SARS-CoV-2-freebayes/SARS-CoV-2-merge-variants.sh /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta
 ```
+Merging 229116 genomes in a single VCF takes ~48 hrs using a single core. 
 
 ### Number of variants per genome
 
