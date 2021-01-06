@@ -208,18 +208,22 @@ library(ggplot2)
 # install.packages("ggrepel")
 library(ggrepel)
 
-data1<-read.table("Africa.50.pi.D", header=F)
-names(data1)[names(data1) == "V2"] <- "nucleotide_diversity"
-names(data1)[names(data1) == "V3"] <- "D"
+bins<-read.table("Africa.50.pi.D", header=F)
+names(bins)[names(bins) == "V2"] <- "nucleotide_diversity"
+names(bins)[names(bins) == "V3"] <- "D"
+lower_limit=quantile(bins$D, .025)
+lower_limit
+upper_limit=quantile(bins$D, .975)
+upper_limit
 pdf("pi_tajima.pdf")
-gg <- ggplot(data1, aes(x=nucleotide_diversity, y=D))+
+gg <- ggplot(bins, aes(x=nucleotide_diversity, y=D))+
 geom_point()+
-  geom_hline(yintercept=-2.039, linetype="dashed", color = "red")+  # 95% interval of D column
-  geom_hline(yintercept=-0.9652, linetype="dashed", color = "red")  # 95% interval of D column
+  geom_hline(yintercept=lower_limit, linetype="dashed", color = "red")+  # 97.5% interval of D column
+  geom_hline(yintercept=upper_limit, linetype="dashed", color = "red")  # 2.5% interval of D column
 ### geom_label_repel
 gg + 
   geom_label_repel(aes(label = V1),
-                  data          = subset(data1, D > -0.9652),
+                  data          = subset(bins, D > upper_limit),
                   size          = 2.5,
                   box.padding   = 0.4,
                   point.padding = 0.4,
@@ -227,7 +231,7 @@ gg +
                   segment.color = "grey50",
                   direction     = "x") +
   geom_label_repel(aes(label = V1),
-                  data         = subset(data1, D < -2.039),
+                  data         = subset(bins, D < lower_limit),
                   size          = 2.5,
                   box.padding   = 0.4,
                   point.padding = 0.4,
@@ -238,4 +242,4 @@ gg +
 plot(gg)
 dev.off()
 ```
-points above and under 95% confidence red intervals in pi_tajima.pdf file are interesting outliers for further study. 
+points above and under 95% confidence red intervals in pi_tajima.pdf file are outliers for further study. 
