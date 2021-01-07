@@ -200,46 +200,17 @@ awk '{print $1"\t"$3"\t"$4"\t"$5}' Oceania.50.windowed.pi > Oceania.50.subset.wi
 join -j 2 <(sort -k2 Oceania.50.subset.windowed.pi) <(sort -k2 Oceania.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
 sort -k1 -n joined > Oceania.50.pi.D && rm joined Oceania.50.subset.windowed.pi
 ```  
-Files ended in "50.pi.D" contains π and Tajima's D values by bin and can be plotted in any sofware. As example for Africa.50.pi.D, in R:
+Files ended in "50.pi.D" contains π and Tajima's D values by bin and can be plotted in any sofware. We provided in this repository a script called pi-tajima.sh to process As example for Africa.50.pi.D, using merged.GISAID.AF.vcf file as inputs
+
+```
+./pi-tajima.sh Africa.50.pi.D merged.GISAID.AF.vcf  
+```
+Prior to run this script, R requirements for this script are the following:
 ```
 R
 # install.packages("ggplot2")
 library(ggplot2)
 # install.packages("ggrepel")
 library(ggrepel)
-
-bins<-read.table("Africa.50.pi.D", header=F)
-names(bins)[names(bins) == "V2"] <- "nucleotide_diversity"
-names(bins)[names(bins) == "V3"] <- "D"
-lower_limit=quantile(bins$D, .025)
-lower_limit
-upper_limit=quantile(bins$D, .975)
-upper_limit
-pdf("pi_tajima.pdf")
-gg <- ggplot(bins, aes(x=nucleotide_diversity, y=D))+
-geom_point()+
-  geom_hline(yintercept=lower_limit, linetype="dashed", color = "red")+  # 97.5% interval of D column
-  geom_hline(yintercept=upper_limit, linetype="dashed", color = "red")  # 2.5% interval of D column
-### geom_label_repel
-gg + 
-  geom_label_repel(aes(label = V1),
-                  data          = subset(bins, D > upper_limit),
-                  size          = 2.5,
-                  box.padding   = 0.4,
-                  point.padding = 0.4,
-                  segment.size  = 0.4,
-                  segment.color = "grey50",
-                  direction     = "x") +
-  geom_label_repel(aes(label = V1),
-                  data         = subset(bins, D < lower_limit),
-                  size          = 2.5,
-                  box.padding   = 0.4,
-                  point.padding = 0.4,
-                  segment.size  = 0.4,
-                  segment.color = "grey50",
-                  direction     = "x") +
-  theme_classic(base_size = 16)
-plot(gg)
-dev.off()
 ```
 points above and under 95% confidence red intervals in pi_tajima.pdf file are outliers for further study. 
