@@ -200,7 +200,7 @@ awk '{print $1"\t"$3"\t"$4"\t"$5}' Oceania.50.windowed.pi > Oceania.50.subset.wi
 join -j 2 <(sort -k2 Oceania.50.subset.windowed.pi) <(sort -k2 Oceania.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
 sort -k1 -n joined > Oceania.50.pi.D && rm joined Oceania.50.subset.windowed.pi
 ```  
-Files ended in "50.pi.D" contains π and Tajima's D values by bin and can be plotted in any sofware. We provided in this repository a script called pi-tajima.sh to process these files to obtain regions and variants falling outside 95% confidence interval of Tajima's D, useful for further study. 
+Files ended in "50.pi.D" contains π and Tajima's D values by bin and can be plotted in any sofware. We provided in this repository a script called pi-tajima.sh to process these files to obtain regions and variants falling outside 95% confidence interval of Tajima's D, useful for further study. This script requires vcfstats and some R libraries installed, as depicted here: https://github.com/cfarkas/SARS-CoV-2-freebayes#10-install-ggplot2-ggrepel-and-vcfr-r-libraries. 
 
 For example to process Africa.50.pi.D and merged.GISAID.AF.vcf (from Africa), do the following:
 
@@ -209,21 +209,6 @@ For example to process Africa.50.pi.D and merged.GISAID.AF.vcf (from Africa), do
 ```
 where /path/to/ is the full path to this repository. merged.GISAID.AF.vcf can be replaced by the annotated SnpEff version of this file as well.
 
-Prior to run this script, R requirements for this script are the following:
-```
-R
-# install.packages("ggplot2")
-library(ggplot2)
-# install.packages("ggrepel")
-library(ggrepel)
-# install.packages("vcfR")
-library(vcfR)
-```
-and python vcfstats program is also required
-```
-pip install vcfstats   # python2.7
-pip3 install vcfstats  # python3
-```
 after executing this script, check "postprocessing_pi_D_output_files"  folder, containing:
 - bins outside 95% confidence red intervals are outliers for further study (check bins_95%_confidence.bed file). 
 - pi_tajima.pdf plot, for a visual inspection of these regions.
