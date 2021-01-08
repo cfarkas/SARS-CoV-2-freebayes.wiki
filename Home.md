@@ -210,7 +210,7 @@ For example to process Africa.50.pi.D and merged.GISAID.AF.vcf (from Africa), do
 where /path/to/ is the full path to this repository. merged.GISAID.AF.vcf can be replaced by the annotated SnpEff version of this file as well.
 
 after executing this script, check "postprocessing_pi_D_output_files"  folder, containing:
-- bins outside 95% confidence red intervals are outliers for further study (check bins_95%_confidence.bed file). 
+- bins outside 2.5 and 97.5% confidence intervals are outliers for further study (check bins_2.5%_confidencce.bed and bins_2.5%_confidencce.bed files). 
 - pi_tajima.pdf plot, for a visual inspection of these regions.
-- 95_confidence.recode.vcf.gz, a gzipped vcf file containing variants falling in these regions
-- vcfstats plots and associated data. 
+- 2.5_CI_confidence.recode.vcf.gz and 97.5_CI_confidence.recode.vcf.gz, gzipped vcf files containing variants falling in these regions
+- vcfstats plots and associated data.
