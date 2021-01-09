@@ -5,10 +5,35 @@ The merge is also included (all_seqs_human_GISAID_Nov_30_2020.fasta).
 
 ## Installation Requirements:
 
-## Via conda/pip (recommended)
-- see here: https://github.com/cfarkas/SARS-CoV-2-freebayes#via-condapip-recommended
+### Via conda/pip (recommended)
+- requires miniconda, python2.7 and python>=3. To install miniconda, see: https://docs.conda.io/en/latest/miniconda.html
+```
+git clone https://github.com/cfarkas/SARS-CoV-2-freebayes.git  # clone repository
+cd SARS-CoV-2-freebayes                                        
+conda env update --file environment.yml                        # install required programs 
+conda activate SARS-CoV-2-freebayes                            # activate SARS-CoV-2-freebayes enviroment 
+git clone https://github.com/cfarkas/vcftools.git              # install forked vcftools repository
+cd vcftools
+./autogen.sh
+./configure
+make
+sudo make install
+cd ..
+```
+After these steps, a conda enviroment called SARS-CoV-2-freebayes can be managed as follows:
+```
+# To activate this environment, use
+#
+#     $ conda activate SARS-CoV-2-freebayes
+#
+# To deactivate an active environment, use
+#
+#     $ conda deactivate
+```
+By activating the enviroment, all scripts in the SARS-CoV-2-freebayes repository can be executed, without further installations.
 
-## Without using conda, program by program:
+
+### Without using conda, program by program:
 
 #### 1) Installing minimap2 aligner (for install details, please see: https://github.com/lh3/minimap2)
 ```
