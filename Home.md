@@ -179,7 +179,7 @@ library(vcfR)
 ``` 
 # (1) Clone Repository
 git clone https://github.com/cfarkas/SARS-CoV-2-freebayes.git
-samtools faidx ./SARS-CoV-2-freebayes/covid19-refseq.fasta && chmod 755 ./SARS-CoV-2-freebayes/SARS-CoV-2* ./SARS-CoV-2-freebayes/covid19-refseq.fasta*
+samtools faidx ./SARS-CoV-2-freebayes/covid19-refseq.fasta && chmod 755 ./SARS-CoV-2-freebayes/*.sh ./SARS-CoV-2-freebayes/covid19-refseq.fasta*
 
 # (2) Donwload and split GISAID genomes until November 30, 2020. We will split all the data in three pieces with pyfasta.  
 wget -O all_seqs_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b523c5f87fbb2ad179/display?to_ext=fasta 
