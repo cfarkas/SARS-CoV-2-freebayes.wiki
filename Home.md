@@ -193,9 +193,9 @@ done
 
 # (4) Merging variants. Copy VCF files in the processed folders and execute SARS-CoV-2-merge-variants.sh
 mkdir all_variants
-cp ./all_seqs_human_GISAID_Nov_30_2020.0/*vcf ./all_variants/
-cp ./all_seqs_human_GISAID_Nov_30_2020.1/*vcf ./all_variants/
-cp ./all_seqs_human_GISAID_Nov_30_2020.2/*vcf ./all_variants/
+for i in ./all_seqs_human_GISAID_Nov_30_2020.0/*vcf; do cp "$i" ./all_variants/; done
+for i in ./all_seqs_human_GISAID_Nov_30_2020.1/*vcf; do cp "$i" ./all_variants/; done
+for i in ./all_seqs_human_GISAID_Nov_30_2020.2/*vcf; do cp "$i" ./all_variants/; done
 cd all_variants
 ulimit -n 1000000 && ulimit -s 299999  # increase stack size and open file limit, see README_ulimit for details.
 ../SARS-CoV-2-freebayes/SARS-CoV-2-merge-variants.sh /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta
