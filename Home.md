@@ -375,9 +375,9 @@ Files ended in "50.pi.D" contains π and Tajima's D values by bin and can be plo
 For example to process Africa.50.pi.D and merged.GISAID.AF.vcf (from Africa), do the following:
 
 ```
-./path/to/SARS-CoV-2-freebayes/pi-tajima.sh Africa.50.pi.D merged.GISAID.AF.vcf  
+/full/path/to/SARS-CoV-2-freebayes/pi-tajima.sh Africa.50.pi.D merged.GISAID.AF.vcf  
 ```
-where /path/to/ is the full path to this repository. merged.GISAID.AF.vcf can be replaced by the annotated SnpEff version of this file as well.
+where /full/path/to/ is the full path to this repository. merged.GISAID.AF.vcf can be replaced by the annotated SnpEff version of this file as well.
 
 after executing this script, check "postprocessing_pi_D_output_files"  folder, containing:
 - bins outside 2.5 and 97.5% confidence intervals are outliers for further study (check bins_2.5%_confidencce.bed and bins_2.5%_confidencce.bed files). 
