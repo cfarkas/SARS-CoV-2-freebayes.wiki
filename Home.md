@@ -400,9 +400,11 @@ samtools faidx ./SARS-CoV-2-freebayes/covid19-refseq.fasta && chmod 755 ./SARS-C
 ulimit -n 1000000 && ulimit -s 1000000  # increase stack size and open file limit, see README_ulimit for details.
 ./SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes.sh VUI_Jan_17_2021.fasta ./SARS-CoV-2-freebayes/covid19-refseq.fasta 10
 
-# Execute vcftools and merge pi and Tajima's D values
-vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out VUI.50                               # 50 bp sliding window
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out VUI.50                                 # 50 bp sliding window
+# Execute vcftools to obtain pi and Tajima's D values
+vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out VUI.50      # 50 bp sliding window
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out VUI.50        # 50 bp sliding window
+
+# merge pi and Tajima's D values
 awk '{print $1"\t"$3"\t"$4"\t"$5}' VUI.50.windowed.pi > VUI.50.subset.windowed.pi
 join -j 2 <(sort -k2 VUI.50.subset.windowed.pi) <(sort -k2 VUI.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
 sort -k1 -n joined > VUI.50.pi.D && rm joined VUI.50.subset.windowed.pi
