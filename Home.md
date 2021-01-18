@@ -386,7 +386,7 @@ after executing this script, check "postprocessing_pi_D_output_files"  folder, c
 - vcfstats plots and associated data.
 
 ## IV) Analysis of GISAID VUI genomes (Jan 17, 2020) 
-The analysis of VUI genomes in GISAID, containing the UK variant or "variant under investigation" signature (at January 17, 2020 = 17575 genomes) can be executed as follows. From scratch, in a folder named "VUI"
+The analysis of VUI genomes in GISAID, containing the UK variant or "variant under investigation" signature (at January 17, 2020 = 17575 genomes) can be executed as follows. From scratch, in a folder named "VUI":
 ```
 # Creating directory and download GISAID fasta collection from here: https://usegalaxy.org/u/carlosfarkas/h/vui 
 mkdir VUI && cd VUI          
