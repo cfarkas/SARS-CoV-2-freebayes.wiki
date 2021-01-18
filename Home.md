@@ -385,7 +385,37 @@ after executing this script, check "postprocessing_pi_D_output_files"  folder, c
 - 2.5_CI_confidence.recode.vcf.gz and 97.5_CI_confidence.recode.vcf.gz, gzipped vcf files containing variants falling in these regions
 - vcfstats plots and associated data.
 
-## IV) inStrain analysis of SRA sequencing cohorts (microdiversity)
+## IV) Analysis of GISAID VUI genomes (Jan 17, 2020) 
+The analysis of VUI genomes in GISAID, containing the UK variant or "variant under investigation" signature (at January 17, 2020 = 17575 genomes) can be executed as follows. From scratch, in a folder named "VUI"
+```
+# Creating directory and download GISAID fasta collection from here: https://usegalaxy.org/u/carlosfarkas/h/vui 
+mkdir VUI && cd VUI          
+wget -O VUI_Jan_17_2021.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b55e5d1adabeab6ef4/display?to_ext=fasta
+
+# Clone repository 
+git clone https://github.com/cfarkas/SARS-CoV-2-freebayes.git
+samtools faidx ./SARS-CoV-2-freebayes/covid19-refseq.fasta && chmod 755 ./SARS-CoV-2-freebayes/*sh ./SARS-CoV-2-freebayes/covid19-refseq.fasta
+
+# Execute the pipeline using 10 threads
+ulimit -n 1000000 && ulimit -s 1000000  # increase stack size and open file limit, see README_ulimit for details.
+./SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes.sh VUI_Jan_17_2021.fasta ./SARS-CoV-2-freebayes/covid19-refseq.fasta 10
+
+# Execute vcftools and merge pi and Tajima's D values
+vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out VUI.50    # 50 bp sliding window
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out VUI.50      # 50 bp sliding window
+
+awk '{print $1"\t"$3"\t"$4"\t"$5}' VUI.50.windowed.pi > VUI.50.subset.windowed.pi
+join -j 2 <(sort -k2 VUI.50.subset.windowed.pi) <(sort -k2 VUI.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
+sort -k1 -n joined > VUI.50.pi.D && rm joined VUI.50.subset.windowed.pi
+
+# Execute pi-tajima script to process VUI.50.pi.D file, containing merged pi and Tajima's D values
+./SARS-CoV-2-freebayes/pi-tajima.sh VUI.50.pi.D merged.GISAID.AF.vcf
+```
+Check "postprocessing_pi_D_output_files" folder containing: 
+- bins_2.5%_confidence.bed : bins likely containing viral alleles under positive selection. 
+- bins_97.5%_confidence.bed : bins likely containing viral alleles or under negative selection.
+ 
+## V) inStrain analysis of SRA sequencing cohorts (microdiversity)
 To estimate nucleotide diversity (microdiversity within a sequencing sample), analysis of SNV linkage and coverage analysis, we will employ the inStrain package, written in python (https://instrain.readthedocs.io/en/latest/). To analyze a cohort of Sequence Read Archive datasets from USA, do the following: 
 
 ```
@@ -467,3 +497,4 @@ sed -i s'/.bam.freebayes.vcf//'g logfile_variants_VF_10%_freebayes.tabular
 
 ```
 merged.tabular contain all parameters calculated by inStrain for each genome, aggregated in a single file. logfile_variants_VF_10%_freebayes.tabular contain variants with viral frequency over 10%, per genome.
+
