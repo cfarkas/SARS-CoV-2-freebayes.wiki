@@ -417,8 +417,8 @@ wget -O SnpEff_VUI_Jan_17-2021.vcf https://usegalaxy.org/datasets/bbd44e69cb8906
 ./SARS-CoV-2-freebayes/SnpEff_processing.sh SnpEff_VUI_Jan_17-2021.vcf
 ```
 Check "postprocessing_pi_D_output_files" folder containing: 
-- bins_2.5%_confidence.bed : bins likely containing viral alleles under positive selection. 
-- bins_97.5%_confidence.bed : bins likely containing viral alleles or under negative selection.
+- bins_2.5%_confidence.bed : bins containing an excess of low frequency polymorphisms or alleles under negative selection. 
+- bins_97.5%_confidence.bed : bins containing both low and high frequency polymorphisms (balancing selection)
  
 ## V) inStrain analysis of SRA sequencing cohorts (microdiversity)
 To estimate nucleotide diversity (microdiversity within a sequencing sample), analysis of SNV linkage and coverage analysis, we will employ the inStrain package, written in python (https://instrain.readthedocs.io/en/latest/). To analyze a cohort of Sequence Read Archive datasets from USA, do the following: 
