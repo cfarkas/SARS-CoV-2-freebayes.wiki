@@ -401,15 +401,18 @@ ulimit -n 1000000 && ulimit -s 1000000  # increase stack size and open file limi
 ./SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes.sh VUI_Jan_17_2021.fasta ./SARS-CoV-2-freebayes/covid19-refseq.fasta 10
 
 # Execute vcftools and merge pi and Tajima's D values
-vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out VUI.50    # 50 bp sliding window
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out VUI.50      # 50 bp sliding window
-
+vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out VUI.50                               # 50 bp sliding window
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out VUI.50                                 # 50 bp sliding window
 awk '{print $1"\t"$3"\t"$4"\t"$5}' VUI.50.windowed.pi > VUI.50.subset.windowed.pi
 join -j 2 <(sort -k2 VUI.50.subset.windowed.pi) <(sort -k2 VUI.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
 sort -k1 -n joined > VUI.50.pi.D && rm joined VUI.50.subset.windowed.pi
 
 # Execute pi-tajima script to process VUI.50.pi.D file, containing merged pi and Tajima's D values
 ./SARS-CoV-2-freebayes/pi-tajima.sh VUI.50.pi.D merged.GISAID.AF.vcf
+
+# SnpEff processing
+wget -O SnpEff_VUI_Jan_17-2021.vcf https://usegalaxy.org/datasets/bbd44e69cb8906b583c90b53bf1d522f/display?to_ext=vcf
+./SARS-CoV-2-freebayes/SnpEff_processing.sh SnpEff_VUI_Jan_17-2021.vcf
 ```
 Check "postprocessing_pi_D_output_files" folder containing: 
 - bins_2.5%_confidence.bed : bins likely containing viral alleles under positive selection. 
