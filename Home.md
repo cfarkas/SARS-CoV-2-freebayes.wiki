@@ -386,7 +386,7 @@ after executing this script, check "postprocessing_pi_D_output_files"  folder, c
 - vcfstats plots and associated data.
 
 ## IV) Analysis of VOC GISAID genomes (Variant of Concern, Jan 07th, 17th and 27th, 2020) 
-The analysis of VOC genomes in GISAID, containing the UK variant or "variant under investigation" signature (at January 17, 2020 = 17575 genomes) can be executed as follows. GISAID genomes, metadata and acknowledgements are available here: https://usegalaxy.org/u/carlosfarkas/h/vui. From scratch, in a folder named "VOC":
+The analysis of VOC genomes in GISAID, containing the UK variant or "Variant of Concern" signature (at January 27, 2020 = 22962 genomes) can be executed as follows. GISAID genomes, metadata and acknowledgements are available here: https://usegalaxy.org/u/carlosfarkas/h/vui. From scratch, in a folder named "VOC":
 ```
 mkdir VOC
 cd VOC
@@ -424,8 +424,7 @@ mv VOC-Jan-17-2021.* ./Jan_17_2021/
 mkdir Jan_27_2021
 mv VOC-Jan-27-2021.* ./Jan_27_2021/
 
-
-### Processing VOC sequences until Jan 07, 2021
+### Processing VOC sequences until Jan 07th, 2021.
 cd Jan_07_2021
 ../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes-nolimit.sh VOC-Jan-07-2021.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 55
 vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out VOC.50    # 50 bp sliding window
@@ -436,8 +435,7 @@ sort -k1 -n joined > VOC.50.pi.D && rm joined VOC.50.subset.windowed.pi
 ../SARS-CoV-2-freebayes/pi-tajima.sh VOC.50.pi.D merged.GISAID.AF.vcf
 cd ..
 
-### Processing VOC sequences until Jan 17, 2021
-
+### Processing VOC sequences until Jan 17th, 2021.
 cd Jan_17_2021
 ../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes-nolimit.sh VOC-Jan-17-2021.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 55
 vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out VOC.50    # 50 bp sliding window
@@ -448,8 +446,7 @@ sort -k1 -n joined > VOC.50.pi.D && rm joined VOC.50.subset.windowed.pi
 ../SARS-CoV-2-freebayes/pi-tajima.sh VOC.50.pi.D merged.GISAID.AF.vcf
 cd ..
 
-### Processing VOC sequences until Jan 27, 2021
-
+### Processing VOC sequences until Jan 27th, 2021.
 cd Jan_27_2021
 ../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes-nolimit.sh VOC-Jan-27-2021.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 55
 vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out VOC.50    # 50 bp sliding window
