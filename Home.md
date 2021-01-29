@@ -459,7 +459,7 @@ cd ..
 ```
 In each folder, Check "postprocessing_pi_D_output_files" subdirectory, containing: 
 - bins_2.5%_confidence.bed : bins containing an excess of low frequency polymorphisms or alleles under negative selection. 
-- bins_97.5%_confidence.bed : bins containing both low and high frequency polymorphisms (balancing selection)
+- bins_97.5%_confidence.bed : bins containing both low and high frequency polymorphisms (towards balancing selection)
  
 ## V) inStrain analysis of SRA sequencing cohorts (microdiversity)
 To estimate nucleotide diversity (microdiversity within a sequencing sample), analysis of SNV linkage and coverage analysis, we will employ the inStrain package, written in python (https://instrain.readthedocs.io/en/latest/). To analyze a cohort of Sequence Read Archive datasets from USA, do the following: 
