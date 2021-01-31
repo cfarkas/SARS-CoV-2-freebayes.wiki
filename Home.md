@@ -386,7 +386,7 @@ after executing this script, check "postprocessing_pi_D_output_files"  folder, c
 - vcfstats plots and associated data.
 
 ## IV) Analysis of B.1.1.7 GISAID lineage (Variant of Concern, Jan 07th, 17th and 27th, 2020) 
-The analysis of SARS-CoV-2 B.1.1.7 lineage genomes, containing the UK variant or "Variant of Concern" signature (at January 27, 2020 = 22962 genomes) can be executed as follows. GISAID genomes, metadata and acknowledgements are available here: https://usegalaxy.org/u/carlosfarkas/h/vui. From scratch, in a folder named "B.1.1.7":
+The analysis of SARS-CoV-2 B.1.1.7 lineage genomes, containing the UK variant or "Variant of Concern" signature (at January 27, 2020 = 36308 genomes) can be executed as follows. GISAID genomes, metadata and acknowledgements are available here: https://usegalaxy.org/u/carlosfarkas/h/vui. From scratch, in a folder named "B.1.1.7":
 ```
 mkdir B.1.1.7
 cd B.1.1.7
