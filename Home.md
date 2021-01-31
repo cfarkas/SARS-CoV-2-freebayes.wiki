@@ -385,11 +385,11 @@ after executing this script, check "postprocessing_pi_D_output_files"  folder, c
 - 2.5_CI_confidence.recode.vcf.gz and 97.5_CI_confidence.recode.vcf.gz, gzipped vcf files containing variants falling in these regions
 - vcfstats plots and associated data.
 
-## IV) Analysis of VOC GISAID genomes (Variant of Concern, Jan 07th, 17th and 27th, 2020) 
-The analysis of VOC genomes in GISAID, containing the UK variant or "Variant of Concern" signature (at January 27, 2020 = 22962 genomes) can be executed as follows. GISAID genomes, metadata and acknowledgements are available here: https://usegalaxy.org/u/carlosfarkas/h/vui. From scratch, in a folder named "VOC":
+## IV) Analysis of B.1.1.7 GISAID lineage (Variant of Concern, Jan 07th, 17th and 27th, 2020) 
+The analysis of SARS-CoV-2 B.1.1.7 lineage genomes, containing the UK variant or "Variant of Concern" signature (at January 27, 2020 = 22962 genomes) can be executed as follows. GISAID genomes, metadata and acknowledgements are available here: https://usegalaxy.org/u/carlosfarkas/h/vui. From scratch, in a folder named "B.1.1.7":
 ```
-mkdir VOC
-cd VOC
+mkdir B.1.1.7
+cd B.1.1.7
 
 # clone repository
 git clone https://github.com/cfarkas/SARS-CoV-2-freebayes.git
@@ -397,64 +397,82 @@ conda activate annotate_my_genomes
 chmod 755 ./SARS-CoV-2-freebayes/*
 
 # getting metadata
-wget -O VOC-Jan-07-2021.tsv https://usegalaxy.org/datasets/bbd44e69cb8906b5b15480b62e4851dd/display?to_ext=tabular
-wget -O VOC-Jan-08-Jan-17-2021.tsv https://usegalaxy.org/datasets/bbd44e69cb8906b51c15065e6f417f03/display?to_ext=tabular
-wget -O VOC-Jan-18-Jan-27-2021.tsv https://usegalaxy.org/datasets/bbd44e69cb8906b5eff9804cd220747d/display?to_ext=tabular
+wget -O gisaid_B.1.1.7-Jan-07-2021.tsv https://usegalaxy.org/datasets/bbd44e69cb8906b5f9ae5e1c48e88d49/display?to_ext=tabular
+wget -O gisaid_B.1.1.7-Jan-08-2020-Jan-17-2021.tsv https://usegalaxy.org/datasets/bbd44e69cb8906b58c4a509d42e46a7d/display?to_ext=tabular
+wget -O gisaid_B.1.1.7-Jan-18-2021-Jan-24-2021.tsv https://usegalaxy.org/datasets/bbd44e69cb8906b59e34709fa9c80d81/display?to_ext=tabular
+wget -O gisaid_B.1.1.7-Jan-25-2021-Jan-27-2021.tsv https://usegalaxy.org/datasets/bbd44e69cb8906b5c451ec9f741911e2/display?to_ext=tabular
 
 # getting sequences
-wget -O VOC-Jan-07-2021.fasta.gz https://usegalaxy.org/datasets/bbd44e69cb8906b5ec075f517173e1d0/display?to_ext=fasta.gz
-wget -O VOC-Jan-08-Jan-17-2021.fasta.gz https://usegalaxy.org/datasets/bbd44e69cb8906b52ae0a1191bf8405e/display?to_ext=fasta.gz
-wget -O VOC-Jan-18-Jan-27-2021.fasta.gz https://usegalaxy.org/datasets/bbd44e69cb8906b59db3c7fab9d4b61e/display?to_ext=fasta.gz
+wget -O gisaid_B.1.1.7-Jan-07-2021.fasta.gz https://usegalaxy.org/datasets/bbd44e69cb8906b5cc5a79e7f9cbc944/display?to_ext=fasta.gz
+wget -O gisaid_B.1.1.7-Jan-08-2020-Jan-17-2021.fasta.gz https://usegalaxy.org/datasets/bbd44e69cb8906b54706d84fc68905d7/display?to_ext=fasta.gz
+wget -O gisaid_B.1.1.7-Jan-18-2021-Jan-24-2021.fasta.gz https://usegalaxy.org/datasets/bbd44e69cb8906b5eefeb33014595102/display?to_ext=fasta.gz
+wget -O gisaid_B.1.1.7-Jan-25-2021-Jan-27-2021.fasta.gz https://usegalaxy.org/datasets/bbd44e69cb8906b52ce59c3fd002ba82/display?to_ext=fasta.gz
 
 gunzip *fasta.gz
 
-### Join all sequences
-cat *fasta > VOC-Jan-27-2021.fasta
-cat *tsv > VOC-Jan-27-2021.tsv
+### Join sequences Until January 27, 2021
+cat *fasta > B.1.1.7-Jan-27-2021.fasta
+cat *tsv > B.1.1.7-Jan-27-2021.tsv
 
 ### Join sequences Until January 17, 2021
-cat VOC-Jan-07-2021.fasta VOC-Jan-08-Jan-17-2021.fasta > VOC-Jan-17-2021.fasta
-cat VOC-Jan-07-2021.tsv VOC-Jan-08-Jan-17-2021.tsv > VOC-Jan-17-2021.tsv
+cat gisaid_B.1.1.7-Jan-07-2021.fasta gisaid_B.1.1.7-Jan-08-2020-Jan-17-2021.fasta > B.1.1.7-Jan-17-2021.fasta
+cat gisaid_B.1.1.7-Jan-07-2021.tsv gisaid_B.1.1.7-Jan-08-2020-Jan-17-2021.tsv > B.1.1.7-Jan-17-2021.tsv
 
-# Moving relevant sequences to directories
 mkdir Jan_07_2021
-mv VOC-Jan-07-2021.* ./Jan_07_2021/
+mv gisaid_B.1.1.7-Jan-07-2021.* ./Jan_07_2021/
 mkdir Jan_17_2021
-mv VOC-Jan-17-2021.* ./Jan_17_2021/
+mv B.1.1.7-Jan-17-2021.* ./Jan_17_2021/
 mkdir Jan_27_2021
-mv VOC-Jan-27-2021.* ./Jan_27_2021/
+mv B.1.1.7-Jan-27-2021.* ./Jan_27_2021/
 
-### Processing VOC sequences until Jan 07th, 2021.
+### Processing sequences until Jan 07, 2021
 cd Jan_07_2021
-../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes-nolimit.sh VOC-Jan-07-2021.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 55
-vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out VOC.50    # 50 bp sliding window
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out VOC.50      # 50 bp sliding window
-awk '{print $1"\t"$3"\t"$4"\t"$5}' VOC.50.windowed.pi > VOC.50.subset.windowed.pi
-join -j 2 <(sort -k2 VOC.50.subset.windowed.pi) <(sort -k2 VOC.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
-sort -k1 -n joined > VOC.50.pi.D && rm joined VOC.50.subset.windowed.pi
-../SARS-CoV-2-freebayes/pi-tajima.sh VOC.50.pi.D merged.GISAID.AF.vcf
+../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes-nolimit.sh gisaid_B.1.1.7-Jan-07-2021.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 55
+vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out B.1.1.7.50    # 50 bp sliding window
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out B.1.1.7.50      # 50 bp sliding window
+awk '{print $1"\t"$3"\t"$4"\t"$5}' B.1.1.7.50.windowed.pi > B.1.1.7.50.subset.windowed.pi
+join -j 2 <(sort -k2 B.1.1.7.50.subset.windowed.pi) <(sort -k2 B.1.1.7.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
+sort -k1 -n joined > B.1.1.7.50.pi.D && rm joined B.1.1.7.50.subset.windowed.pi
+../SARS-CoV-2-freebayes/pi-tajima.sh B.1.1.7.50.pi.D merged.GISAID.AF.vcf
 cd ..
 
-### Processing VOC sequences until Jan 17th, 2021.
-cd Jan_17_2021
-../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes-nolimit.sh VOC-Jan-17-2021.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 55
-vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out VOC.50    # 50 bp sliding window
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out VOC.50      # 50 bp sliding window
-awk '{print $1"\t"$3"\t"$4"\t"$5}' VOC.50.windowed.pi > VOC.50.subset.windowed.pi
-join -j 2 <(sort -k2 VOC.50.subset.windowed.pi) <(sort -k2 VOC.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
-sort -k1 -n joined > VOC.50.pi.D && rm joined VOC.50.subset.windowed.pi
-../SARS-CoV-2-freebayes/pi-tajima.sh VOC.50.pi.D merged.GISAID.AF.vcf
+### Processing sequences until Jan 17, 2021
+cd /mnt/sda1/B.1.1.7/Jan_17_2021/
+../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes-nolimit.sh B.1.1.7-Jan-17-2021.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 55
+vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out B.1.1.7.50    # 50 bp sliding window
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out B.1.1.7.50      # 50 bp sliding window
+awk '{print $1"\t"$3"\t"$4"\t"$5}' B.1.1.7.50.windowed.pi > B.1.1.7.50.subset.windowed.pi
+join -j 2 <(sort -k2 B.1.1.7.50.subset.windowed.pi) <(sort -k2 B.1.1.7.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
+sort -k1 -n joined > B.1.1.7.50.pi.D && rm joined B.1.1.7.50.subset.windowed.pi
+../SARS-CoV-2-freebayes/pi-tajima.sh B.1.1.7.50.pi.D merged.GISAID.AF.vcf
 cd ..
 
-### Processing VOC sequences until Jan 27th, 2021.
+### Processing sequences until Jan 27, 2021
 cd Jan_27_2021
-../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes-nolimit.sh VOC-Jan-27-2021.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 55
-vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out VOC.50    # 50 bp sliding window
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out VOC.50      # 50 bp sliding window
-awk '{print $1"\t"$3"\t"$4"\t"$5}' VOC.50.windowed.pi > VOC.50.subset.windowed.pi
-join -j 2 <(sort -k2 VOC.50.subset.windowed.pi) <(sort -k2 VOC.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
-sort -k1 -n joined > VOC.50.pi.D && rm joined VOC.50.subset.windowed.pi
-../SARS-CoV-2-freebayes/pi-tajima.sh VOC.50.pi.D merged.GISAID.AF.vcf
+../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes-nolimit.sh B.1.1.7-Jan-27-2021.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 55
+vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out B.1.1.7.50    # 50 bp sliding window
+vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out B.1.1.7.50      # 50 bp sliding window
+awk '{print $1"\t"$3"\t"$4"\t"$5}' B.1.1.7.50.windowed.pi > B.1.1.7.50.subset.windowed.pi
+join -j 2 <(sort -k2 B.1.1.7.50.subset.windowed.pi) <(sort -k2 B.1.1.7.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
+sort -k1 -n joined > B.1.1.7.50.pi.D && rm joined B.1.1.7.50.subset.windowed.pi
+../SARS-CoV-2-freebayes/pi-tajima.sh B.1.1.7.50.pi.D merged.GISAID.AF.vcf
+cd ..
+
+### SnpEff processing
+
+cd Jan_07_2021
+wget -O B.1.1.7-Jan-07-2021.SnpEff.vcf https://usegalaxy.org/datasets/bbd44e69cb8906b58d4322a6ef89f96c/display?to_ext=vcf
+../SARS-CoV-2-freebayes/SnpEff_processing.sh B.1.1.7-Jan-07-2021.SnpEff.vcf
+cd ..
+
+cd Jan_17_2021
+wget -O B.1.1.7-Jan-17-2021.SnpEff.vcf https://usegalaxy.org/datasets/bbd44e69cb8906b5a8c52ff92efc5fcf/display?to_ext=vcf	
+../SARS-CoV-2-freebayes/SnpEff_processing.sh B.1.1.7-Jan-17-2021.SnpEff.vcf
+cd ..
+
+cd Jan_27_2021
+wget -O B.1.1.7-Jan-27-2021.SnpEff.vcf https://usegalaxy.org/datasets/bbd44e69cb8906b59bd9ba0d87ae45c8/display?to_ext=vcf	
+../SARS-CoV-2-freebayes/SnpEff_processing.sh B.1.1.7-Jan-27-2021.SnpEff.vcf
 cd ..
 ```
 In each folder, Check "postprocessing_pi_D_output_files" subdirectory, containing: 
