@@ -328,7 +328,7 @@ vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --max-indv 50000 --haploid --ou
 ```
 
 ## III) π versus Tajima's D values per bin
-Inside every geographical folder, 50 bp bins containing π and Tajima's D values can be joined by bin for plotting purposes, as depicted here: https://doi.org/10.1016/j.tig.2006.06.005.  As example for π and Tajima's D values from every geographical region:
+Inside every geographical folder, 50 bp bins containing π and Tajima's D values can be joined by bin for plotting purposes, as depicted here: https://doi.org/10.1016/j.tig.2006.06.005.  As example for π and Tajima's D values from every geographical region and assuming binaries are in ```/usr/local/bin``` and users previously did ```samtools faidx covid19-refseq.fasta```: 
 ```  
 # Africa
 awk '{print $1"\t"$3"\t"$4"\t"$5}' Africa.50.windowed.pi > Africa.50.subset.windowed.pi
@@ -377,11 +377,6 @@ The analysis of SARS-CoV-2 B.1.1.7 lineage genomes, containing the UK variant or
 mkdir B.1.1.7
 cd B.1.1.7
 
-# clone repository
-git clone https://github.com/cfarkas/SARS-CoV-2-freebayes.git
-conda activate annotate_my_genomes
-bash makefile.sh
-
 # getting metadata
 wget -O gisaid_B.1.1.7-Jan-07-2021.tsv https://usegalaxy.org/datasets/bbd44e69cb8906b5f9ae5e1c48e88d49/display?to_ext=tabular
 wget -O gisaid_B.1.1.7-Jan-08-2020-Jan-17-2021.tsv https://usegalaxy.org/datasets/bbd44e69cb8906b58c4a509d42e46a7d/display?to_ext=tabular
@@ -413,52 +408,52 @@ mv B.1.1.7-Jan-27-2021.* ./Jan_27_2021/
 
 ### Processing sequences until Jan 07, 2021
 cd Jan_07_2021
-../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes-nolimit.sh gisaid_B.1.1.7-Jan-07-2021.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 55
+SARS-CoV-2-GISAID-freebayes-nolimit -f gisaid_B.1.1.7-Jan-07-2021.fasta -g /full/path/to/covid19-refseq.fasta -t 30
 vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out B.1.1.7.50    # 50 bp sliding window
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out B.1.1.7.50      # 50 bp sliding window
 awk '{print $1"\t"$3"\t"$4"\t"$5}' B.1.1.7.50.windowed.pi > B.1.1.7.50.subset.windowed.pi
 join -j 2 <(sort -k2 B.1.1.7.50.subset.windowed.pi) <(sort -k2 B.1.1.7.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
 sort -k1 -n joined > B.1.1.7.50.pi.D && rm joined B.1.1.7.50.subset.windowed.pi
-../SARS-CoV-2-freebayes/pi-tajima.sh B.1.1.7.50.pi.D merged.GISAID.AF.vcf
+pi-tajima -f B.1.1.7.50.pi.D -v merged.GISAID.AF.vcf
 cd ..
 
 ### Processing sequences until Jan 17, 2021
-cd /mnt/sda1/B.1.1.7/Jan_17_2021/
-../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes-nolimit.sh B.1.1.7-Jan-17-2021.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 55
+cd Jan_17_2021
+SARS-CoV-2-GISAID-freebayes-nolimit -f B.1.1.7-Jan-17-2021.fasta -g /full/path/to/covid19-refseq.fasta -t 30
 vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out B.1.1.7.50    # 50 bp sliding window
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out B.1.1.7.50      # 50 bp sliding window
 awk '{print $1"\t"$3"\t"$4"\t"$5}' B.1.1.7.50.windowed.pi > B.1.1.7.50.subset.windowed.pi
 join -j 2 <(sort -k2 B.1.1.7.50.subset.windowed.pi) <(sort -k2 B.1.1.7.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
 sort -k1 -n joined > B.1.1.7.50.pi.D && rm joined B.1.1.7.50.subset.windowed.pi
-../SARS-CoV-2-freebayes/pi-tajima.sh B.1.1.7.50.pi.D merged.GISAID.AF.vcf
+pi-tajima -f B.1.1.7.50.pi.D -v merged.GISAID.AF.vcf
 cd ..
 
 ### Processing sequences until Jan 27, 2021
 cd Jan_27_2021
-../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes-nolimit.sh B.1.1.7-Jan-27-2021.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 55
+SARS-CoV-2-GISAID-freebayes-nolimit -f B.1.1.7-Jan-27-2021.fasta -g /full/path/to/covid19-refseq.fasta -t 30
 vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out B.1.1.7.50    # 50 bp sliding window
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out B.1.1.7.50      # 50 bp sliding window
 awk '{print $1"\t"$3"\t"$4"\t"$5}' B.1.1.7.50.windowed.pi > B.1.1.7.50.subset.windowed.pi
 join -j 2 <(sort -k2 B.1.1.7.50.subset.windowed.pi) <(sort -k2 B.1.1.7.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
 sort -k1 -n joined > B.1.1.7.50.pi.D && rm joined B.1.1.7.50.subset.windowed.pi
-../SARS-CoV-2-freebayes/pi-tajima.sh B.1.1.7.50.pi.D merged.GISAID.AF.vcf
+pi-tajima -f B.1.1.7.50.pi.D -v merged.GISAID.AF.vcf
 cd ..
 
 ### SnpEff processing
 
 cd Jan_07_2021
 wget -O B.1.1.7-Jan-07-2021.SnpEff.vcf https://usegalaxy.org/datasets/bbd44e69cb8906b58d4322a6ef89f96c/display?to_ext=vcf
-../SARS-CoV-2-freebayes/SnpEff_processing.sh B.1.1.7-Jan-07-2021.SnpEff.vcf
+SnpEff_processing -v B.1.1.7-Jan-07-2021.SnpEff.vcf
 cd ..
 
 cd Jan_17_2021
 wget -O B.1.1.7-Jan-17-2021.SnpEff.vcf https://usegalaxy.org/datasets/bbd44e69cb8906b5a8c52ff92efc5fcf/display?to_ext=vcf	
-../SARS-CoV-2-freebayes/SnpEff_processing.sh B.1.1.7-Jan-17-2021.SnpEff.vcf
+SnpEff_processing -v B.1.1.7-Jan-17-2021.SnpEff.vcf
 cd ..
 
 cd Jan_27_2021
 wget -O B.1.1.7-Jan-27-2021.SnpEff.vcf https://usegalaxy.org/datasets/bbd44e69cb8906b59bd9ba0d87ae45c8/display?to_ext=vcf	
-../SARS-CoV-2-freebayes/SnpEff_processing.sh B.1.1.7-Jan-27-2021.SnpEff.vcf
+SnpEff_processing -v B.1.1.7-Jan-27-2021.SnpEff.vcf
 cd ..
 ```
 In each folder, Check "postprocessing_pi_D_output_files" subdirectory, containing: 
