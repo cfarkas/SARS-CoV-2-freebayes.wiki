@@ -247,7 +247,7 @@ wget -O North_America_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datas
 wget -O South_America_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b547c47e721101ca33/display?to_ext=fasta
 wget -O Oceania_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b549c2603dc9322724/display?to_ext=fasta
 ```
-From scratch, users can execute the pipeline including vcftools analysis on every geographical region as depicted here https://github.com/cfarkas/SARS-CoV-2-freebayes#iv-nucleotide-diversity-and-tajimas-d-test-calculation-per-geographical-region. Inside a folder called "diversity":
+From scratch, users can execute the pipeline including vcftools analysis on every geographical region as depicted here https://github.com/cfarkas/SARS-CoV-2-freebayes#iv-nucleotide-diversity-and-tajimas-d-test-calculation-per-geographical-region. Assuming binaries are in ```/usr/local/bin``` and users previously did ```samtools faidx covid19-refseq.fasta```, do the following:
 
 ```
 mkdir diversity
@@ -259,7 +259,7 @@ cd diversity
 mkdir GISAID_Africa && cd GISAID_Africa
 wget -O Africa_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b583093f831b6fb6cf/display?to_ext=fasta
 ulimit -n 1000000 && ulimit -s 299999
-SARS-CoV-2-GISAID-freebayes Africa_human_GISAID_Nov_30_2020.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 10
+SARS-CoV-2-GISAID-freebayes -f Africa_human_GISAID_Nov_30_2020.fasta -g /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta -t 10
 vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out Africa.50    # 50 bp sliding window
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out Africa.50      # 50 bp sliding window
 cd ..
@@ -268,7 +268,7 @@ cd ..
 mkdir GISAID_Asia && cd GISAID_Asia
 wget -O Asia_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b584447f682ea46272/display?to_ext=fasta
 ulimit -n 1000000 && ulimit -s 299999
-../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes.sh Asia_human_GISAID_Nov_30_2020.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 10
+SARS-CoV-2-GISAID-freebayes -f Asia_human_GISAID_Nov_30_2020.fasta -g /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta -t 10
 vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out Asia.50    # 50 bp sliding window
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out Asia.50      # 50 bp sliding window
 cd ..
@@ -277,7 +277,7 @@ cd ..
 mkdir GISAID_North_America && cd GISAID_North_America  
 wget -O North_America_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b50ee3690388e9b6c4/display?to_ext=fasta
 ulimit -n 1000000 && ulimit -s 299999
-../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes.sh North_America_human_GISAID_Nov_30_2020.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 10
+SARS-CoV-2-GISAID-freebayes -f North_America_human_GISAID_Nov_30_2020.fasta /full/path/to/covid19-refseq.fasta -t 10
 vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out North_America.50    # 50 bp sliding window
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out North_America.50      # 50 bp sliding window
 cd ..
@@ -286,7 +286,7 @@ cd ..
 mkdir GISAID_South_America && cd GISAID_South_America
 wget -O South_America_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b547c47e721101ca33/display?to_ext=fasta
 ulimit -n 1000000 && ulimit -s 299999
-../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes.sh South_America_human_GISAID_Nov_30_2020.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 10
+SARS-CoV-2-GISAID-freebayes -f South_America_human_GISAID_Nov_30_2020.fasta -g /full/path/to/covid19-refseq.fasta -t 10
 vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out South_America.50    # 50 bp sliding window
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out South_America.50      # 50 bp sliding window
 cd ..
@@ -295,41 +295,35 @@ cd ..
 mkdir GISAID_Oceania && cd GISAID_Oceania
 wget -O Oceania_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b549c2603dc9322724/display?to_ext=fasta
 ulimit -n 1000000 && ulimit -s 299999
-../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes.sh Oceania_human_GISAID_Nov_30_2020.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 10
+SARS-CoV-2-GISAID-freebayes -f Oceania_human_GISAID_Nov_30_2020.fasta -g /full/path/to/covid19-refseq.fasta -t 10
 vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out Oceania.50    # 50 bp sliding window
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out Oceania.50      # 50 bp sliding window
 cd ..
 ```
 ### Europe case. 
-Until November 30, 2020, 145884 samples from Europe were submitted to GISAID database. Due the large amount of samples, we will split these fasta sequences in two chunks and then, we will apply the two-step pipeline to process all variants. After this, we can calculate π and Tajima's D. Using the two-step pipeline, it is important to provide full path to covid19-refseq.fasta. From scracth, do:  
+Until November 30, 2020, 145884 samples from Europe were submitted to GISAID database. Due the large amount of samples, we will split these fasta sequences in two chunks and then, we will apply the two-step pipeline to process all variants. Assuming binaries are in ```/usr/local/bin``` and users previously did ```samtools faidx covid19-refseq.fasta```, do the following:
  
 ```                              
 mkdir GISAID_Europe && cd GISAID_Europe
-git clone https://github.com/cfarkas/SARS-CoV-2-freebayes.git
-samtools faidx ./SARS-CoV-2-freebayes/covid19-refseq.fasta && chmod 755 ./SARS-CoV-2-freebayes/*
 wget -O Europe_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b5f609b29fbc5861a5/display?to_ext=fasta
 pyfasta split -n 2 Europe_human_GISAID_Nov_30_2020.fasta && gzip Europe_human_GISAID_Nov_30_2020.fasta && rm *.fasta.flat *.fasta.gdx
 
 # two-step pipeline. Provide full path to covid19-refseq.fasta in SARS-CoV-2-freebayes repo folder. 
 ulimit -n 1000000 && ulimit -s 299999
 for fasta in *.fasta; do
-./SARS-CoV-2-freebayes/SARS-CoV-2-processing-fasta.sh ${fasta} /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta 10
+SARS-CoV-2-processing-fasta -f ${fasta} -g /full/path/to/covid19-refseq.fasta -t 10
 done
 mkdir Europe_variants
 cp ./Europe_human_GISAID_Nov_30_2020.0/*vcf ./Europe_variants/
 cp ./Europe_human_GISAID_Nov_30_2020.1/*vcf ./Europe_variants/
 cd Europe_variants
 ulimit -n 1000000 && ulimit -s 299999  # increase stack size and open file limit, see README_ulimit for details.
-../SARS-CoV-2-freebayes/SARS-CoV-2-merge-variants.sh /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta
+SARS-CoV-2-merge-variants -g /full/path/to/covid19-refseq.fasta
 
 # Nucleotide diversity
 vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out Europe.50  # 50 bp sliding window
 
 # Tajima's D. This test will fail with >60000 samples. Short solution: donwsample individuals, retaining the same number of variants in the merge:
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --max-indv 10000 --haploid --out Europe.10000  # 50 bp sliding window
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --max-indv 20000 --haploid --out Europe.20000  # 50 bp sliding window
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --max-indv 30000 --haploid --out Europe.30000  # 50 bp sliding window
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --max-indv 40000 --haploid --out Europe.40000  # 50 bp sliding window
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --max-indv 50000 --haploid --out Europe.50000  # 50 bp sliding window
 ```
 
