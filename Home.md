@@ -334,46 +334,42 @@ Inside every geographical folder, 50 bp bins containing π and Tajima's D values
 awk '{print $1"\t"$3"\t"$4"\t"$5}' Africa.50.windowed.pi > Africa.50.subset.windowed.pi
 join -j 2 <(sort -k2 Africa.50.subset.windowed.pi) <(sort -k2 Africa.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
 sort -k1 -n joined > Africa.50.pi.D && rm joined Africa.50.subset.windowed.pi
+pi-tajima -f Africa.50.pi.D -v merged.GISAID.AF.vcf                                          # Run pi-tajima    
 
 # Asia
 awk '{print $1"\t"$3"\t"$4"\t"$5}' Asia.50.windowed.pi > Asia.50.subset.windowed.pi
 join -j 2 <(sort -k2 Asia.50.subset.windowed.pi) <(sort -k2 Asia.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
 sort -k1 -n joined > Asia.50.pi.D && rm joined Asia.50.subset.windowed.pi
+pi-tajima -f Asia.50.pi.D -v merged.GISAID.AF.vcf                                            # Run pi-tajima 
 
 # Europe
 awk '{print $1"\t"$3"\t"$4"\t"$5}' Europe.50.windowed.pi > Europe.50.subset.windowed.pi
 join -j 2 <(sort -k2 Europe.50.subset.windowed.pi) <(sort -k2 Europe.50000.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
 sort -k1 -n joined > Europe.50.pi.D && rm joined Europe.50.subset.windowed.pi
+pi-tajima -f Europe.50.pi.D -v merged.GISAID.AF.vcf                                          # Run pi-tajima 
 
 # North_America
 awk '{print $1"\t"$3"\t"$4"\t"$5}' North_America.50.windowed.pi > North_America.50.subset.windowed.pi
 join -j 2 <(sort -k2 North_America.50.subset.windowed.pi) <(sort -k2 North_America.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
 sort -k1 -n joined > North_America.50.pi.D && rm joined North_America.50.subset.windowed.pi
+pi-tajima -f North_America.50.pi.D -v merged.GISAID.AF.vcf                                   # Run pi-tajima 
 
 # South_America
 awk '{print $1"\t"$3"\t"$4"\t"$5}' South_America.50.windowed.pi > South_America.50.subset.windowed.pi
 join -j 2 <(sort -k2 South_America.50.subset.windowed.pi) <(sort -k2 South_America.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
 sort -k1 -n joined > South_America.50.pi.D && rm joined South_America.50.subset.windowed.pi
+pi-tajima -f South_America.50.pi.D -v merged.GISAID.AF.vcf                                   # Run pi-tajima 
 
 # Oceania
 awk '{print $1"\t"$3"\t"$4"\t"$5}' Oceania.50.windowed.pi > Oceania.50.subset.windowed.pi
 join -j 2 <(sort -k2 Oceania.50.subset.windowed.pi) <(sort -k2 Oceania.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
 sort -k1 -n joined > Oceania.50.pi.D && rm joined Oceania.50.subset.windowed.pi
+pi-tajima -f Oceania.50.pi.D -v merged.GISAID.AF.vcf                                         # Run pi-tajima 
 ```  
-Files ended in "50.pi.D" contains π and Tajima's D values by bin and can be plotted in any sofware. We provided in this repository a script called pi-tajima.sh to process these files to obtain regions and variants falling outside 95% confidence interval of Tajima's D, useful for further study. This script requires vcfstats and some R libraries installed, as depicted here: https://github.com/cfarkas/SARS-CoV-2-freebayes/wiki#10-install-ggplot2-ggrepel-and-vcfr-r-libraries. 
-
-For example to process Africa.50.pi.D and merged.GISAID.AF.vcf (from Africa), do the following:
-
-```
-/full/path/to/SARS-CoV-2-freebayes/pi-tajima.sh Africa.50.pi.D merged.GISAID.AF.vcf  
-```
-where /full/path/to/ is the full path to this repository. merged.GISAID.AF.vcf can be replaced by the annotated SnpEff version of this file as well.
-
-after executing this script, check "postprocessing_pi_D_output_files"  folder, containing:
+after executing this, check "postprocessing_pi_D_output_files"  subfolder, containing:
 - bins outside 2.5 and 97.5% confidence intervals are outliers for further study (check bins_2.5%_confidencce.bed and bins_2.5%_confidencce.bed files). 
 - pi_tajima.pdf plot, for a visual inspection of these regions.
 - 2.5_CI_confidence.recode.vcf.gz and 97.5_CI_confidence.recode.vcf.gz, gzipped vcf files containing variants falling in these regions
-- vcfstats plots and associated data.
 
 ## IV) Analysis of B.1.1.7 GISAID lineage (Variant of Concern, Jan 07th, 17th and 27th, 2020) 
 The analysis of SARS-CoV-2 B.1.1.7 lineage genomes, containing the UK variant or "Variant of Concern" signature (at January 27, 2020 = 36308 genomes) can be executed as follows. GISAID genomes, metadata and acknowledgements are available here: https://usegalaxy.org/u/carlosfarkas/h/vui. From scratch, in a folder named "B.1.1.7":
@@ -384,7 +380,7 @@ cd B.1.1.7
 # clone repository
 git clone https://github.com/cfarkas/SARS-CoV-2-freebayes.git
 conda activate annotate_my_genomes
-chmod 755 ./SARS-CoV-2-freebayes/*
+bash makefile.sh
 
 # getting metadata
 wget -O gisaid_B.1.1.7-Jan-07-2021.tsv https://usegalaxy.org/datasets/bbd44e69cb8906b5f9ae5e1c48e88d49/display?to_ext=tabular
