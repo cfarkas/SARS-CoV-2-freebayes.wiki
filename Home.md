@@ -10,17 +10,12 @@ The merge is also included (all_seqs_human_GISAID_Nov_30_2020.fasta).
 ```
 git clone https://github.com/cfarkas/SARS-CoV-2-freebayes.git  # clone repository
 cd SARS-CoV-2-freebayes
-conda config --add channels conda-forge                        # add conda-forge channel (if you haven't done so already)
-conda config --add channels bioconda                           # add bioconda channel (if you haven't done so already)                                     
+conda config --add channels conda-forge                        # add conda-forge channel (if you haven't already done so)
+conda config --add channels bioconda                           # add bioconda channel (if you haven't already done so)
 conda env update --file environment.yml                        # install required programs 
 conda activate SARS-CoV-2-freebayes                            # activate SARS-CoV-2-freebayes enviroment 
-git clone https://github.com/cfarkas/vcftools.git              # install forked vcftools repository
-cd vcftools
-./autogen.sh
-./configure
-make
-sudo make install
-cd ..
+bash makefile.sh                                               # make & install
+sudo cp ./bin/* /usr/local/bin/                                # Copy binaries into /usr/local/bin/ (require sudo privileges)
 ```
 After these steps, a conda enviroment called SARS-CoV-2-freebayes can be managed as follows:
 ```
@@ -34,6 +29,15 @@ After these steps, a conda enviroment called SARS-CoV-2-freebayes can be managed
 ```
 By activating the enviroment, all scripts in the SARS-CoV-2-freebayes repository can be executed, without further installations.
 
+- Finally, we need to install a vcftools version that includes the --haploid flag as follows:
+```
+git clone https://github.com/cfarkas/vcftools.git       # Forked Julien Y. Dutheil version: https://github.com/jydu/vcftools
+cd vcftools
+./autogen.sh
+./configure
+make                                                    # make
+sudo make install                                       # requires sudo privileges
+```
 
 ### Option 2: Without using conda, program by program:
 
@@ -174,21 +178,18 @@ library(vcfR)
 ```
 
 ## I) Two-Step Full pipeline
-  Using the provided merge file and specifiying full path to covid19-refseq.fasta contained in SARS-CoV-2 repository (as dummy example: /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta), users can obtain a single worldwide VCF with calculated viral frequencies in two steps (3 and 4) after downloading this repository and the GISAID sequences as follows:
+- Using the provided merge file and specifiying full path to covid19-refseq.fasta contained in SARS-CoV-2 repository (as dummy example: /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta), users can obtain a single worldwide VCF with calculated viral frequencies in two steps (1 and 2) after downloading this repository and the GISAID sequences as follows. 
+- Assuming binaries are in ```/usr/local/bin``` and users previously run ```samtools faidx covid19-refseq.fasta```:
 
 ``` 
-# (1) Clone Repository
-git clone https://github.com/cfarkas/SARS-CoV-2-freebayes.git
-samtools faidx ./SARS-CoV-2-freebayes/covid19-refseq.fasta && chmod 755 ./SARS-CoV-2-freebayes/*
-
-# (2) Donwload and split GISAID genomes until November 30, 2020. We will split all the data in three pieces with pyfasta.  
+# Donwload and split GISAID genomes until November 30, 2020. We will split all the data in three pieces with pyfasta.  
 wget -O all_seqs_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b523c5f87fbb2ad179/display?to_ext=fasta 
 pyfasta split -n 3 all_seqs_human_GISAID_Nov_30_2020.fasta && gzip all_seqs_human_GISAID_Nov_30_2020.fasta && rm *.fasta.flat *.fasta.gdx
 
-# (3) Processing fasta chunks using 10 threads. Provide full path to covid19-refseq.fasta 
+# (1) Processing fasta chunks using 10 threads. Provide full path to covid19-refseq.fasta 
 ulimit -n 1000000 && ulimit -s 299999  # increase stack size and open file limit, see README_ulimit for details.
 for fasta in *.fasta; do
-./SARS-CoV-2-freebayes/SARS-CoV-2-processing-fasta.sh ${fasta} /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta 10
+SARS-CoV-2-processing-fasta -f ${fasta} -g /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta -t 10
 done
 
 # (4) Merging variants. Copy VCF files in the processed folders and execute SARS-CoV-2-merge-variants.sh
@@ -198,7 +199,7 @@ for i in ./all_seqs_human_GISAID_Nov_30_2020.1/*vcf; do cp "$i" ./all_variants/;
 for i in ./all_seqs_human_GISAID_Nov_30_2020.2/*vcf; do cp "$i" ./all_variants/; done
 cd all_variants
 ulimit -n 1000000 && ulimit -s 299999  # increase stack size and open file limit, see README_ulimit for details.
-../SARS-CoV-2-freebayes/SARS-CoV-2-merge-variants.sh /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta
+SARS-CoV-2-merge-variants -g /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta
 ```
 Merging 229116 genomes in a single VCF takes ~48 hrs using a single core. 
 
@@ -251,11 +252,6 @@ From scratch, users can execute the pipeline including vcftools analysis on ever
 ```
 mkdir diversity
 cd diversity
-wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/009/858/895/GCF_009858895.2_ASM985889v3/GCF_009858895.2_ASM985889v3_genomic.gff.gz
-gunzip *
-gffread GCF_009858895.2_ASM985889v3_genomic.gff -T -o SARS-CoV-2.gtf
-git clone https://github.com/cfarkas/SARS-CoV-2-freebayes.git
-samtools faidx ./SARS-CoV-2-freebayes/covid19-refseq.fasta && chmod 755 ./SARS-CoV-2-freebayes/*
 
 ### Full analysis, using 10 threads 
 
@@ -263,7 +259,7 @@ samtools faidx ./SARS-CoV-2-freebayes/covid19-refseq.fasta && chmod 755 ./SARS-C
 mkdir GISAID_Africa && cd GISAID_Africa
 wget -O Africa_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b583093f831b6fb6cf/display?to_ext=fasta
 ulimit -n 1000000 && ulimit -s 299999
-../SARS-CoV-2-freebayes/SARS-CoV-2-GISAID-freebayes.sh Africa_human_GISAID_Nov_30_2020.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 10
+SARS-CoV-2-GISAID-freebayes Africa_human_GISAID_Nov_30_2020.fasta ../SARS-CoV-2-freebayes/covid19-refseq.fasta 10
 vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out Africa.50    # 50 bp sliding window
 vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out Africa.50      # 50 bp sliding window
 cd ..
