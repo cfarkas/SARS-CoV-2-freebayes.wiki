@@ -179,7 +179,7 @@ library(vcfR)
 
 ## I) Two-Step Full pipeline
 - Using the provided merge file and specifiying full path to covid19-refseq.fasta contained in SARS-CoV-2 repository (as dummy example: /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta), users can obtain a single worldwide VCF with calculated viral frequencies in two steps (1 and 2) after downloading this repository and the GISAID sequences as follows. 
-- Assuming binaries are in ```/usr/local/bin``` and users previously run ```samtools faidx covid19-refseq.fasta```:
+- Assuming binaries are in ```/usr/local/bin``` and users previously did ```samtools faidx covid19-refseq.fasta```:
 
 ``` 
 # Donwload and split GISAID genomes until November 30, 2020. We will split all the data in three pieces with pyfasta.  
