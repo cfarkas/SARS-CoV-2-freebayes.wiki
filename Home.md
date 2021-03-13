@@ -1,7 +1,6 @@
 ## Welcome to the SARS-CoV-2-freebayes wiki!
 
-This page contains analysis of GISAID genomes until November 30, 2020 (229116 FASTA sequences), available in GISAID database (https://www.gisaid.org/). GISAID encourages to be aware of metadata and acknowledgements to the submitter laboratories, but currently only accepts downloads of no more than 10000 sequences. For that, we stored these 229116 FASTA sequences including metadata/acknowledgements as chunks of <10000 fasta sequences here: https://usegalaxy.org/u/carlosfarkas/h/human-gisaid-sequences-jan-nov-2020. 
-The merge is also included (all_seqs_human_GISAID_Nov_30_2020.fasta). 
+This page presents a way to analyze SARS-CoV-2 GISAID FASTA genomes, by using a two-step pipeline. This pipeline can be useful when users are dealing with more than 100000 viral genome sequences. 
 
 ## Installation Requirements:
 
@@ -29,7 +28,7 @@ After these steps, a conda enviroment called SARS-CoV-2-freebayes can be managed
 ```
 By activating the enviroment, all scripts in the SARS-CoV-2-freebayes repository can be executed, without further installations.
 
-- Finally, we need to install a vcftools version that includes the --haploid flag as follows:
+- Finally, we need to install a vcftools version that includes the --haploid flag, as follows:
 ```
 git clone https://github.com/cfarkas/vcftools.git       # Forked Julien Y. Dutheil version: https://github.com/jydu/vcftools
 cd vcftools
@@ -134,8 +133,6 @@ cp sratoolkit.2.9.6-ubuntu64/bin/prefetch /usr/local/bin/
 pip install jacquard    # elemental
 pip install pyfasta     # elemental
 pip install pyfaidx     # elemental
-pip3 install instrain    # optional to execute example V
-pip3 install vcfstats    # optional, but recomended to process tajima's D and pi values
 ```
 Note: pip3 requires the use of python >= 3 
 
@@ -178,13 +175,12 @@ library(vcfR)
 ```
 
 ## I) Two-Step Full pipeline
-- Using the provided merge file and specifiying full path to covid19-refseq.fasta contained in SARS-CoV-2 repository (as dummy example: /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta), users can obtain a single worldwide VCF with calculated viral frequencies in two steps (1 and 2) after downloading this repository and the GISAID sequences as follows. 
+- FASTA GISAID sequences are increasingly growing since the beginning of the pandemic, and it is preferable to process them by chunks of less than 100000 sequences. Users can obtain a single worldwide VCF with calculated viral frequencies in two steps (1 and 2) after downloading this repository, install it and process the user-provided GISAID sequences.   
 - Assuming binaries are in ```/usr/local/bin``` and users previously runned ```samtools faidx covid19-refseq.fasta```:
 
 ``` 
-# Donwload and split GISAID genomes until November 30, 2020. We will split all the data in three pieces with pyfasta.  
-wget -O all_seqs_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b523c5f87fbb2ad179/display?to_ext=fasta 
-pyfasta split -n 3 all_seqs_human_GISAID_Nov_30_2020.fasta && gzip all_seqs_human_GISAID_Nov_30_2020.fasta && rm *.fasta.flat *.fasta.gdx
+# Donwload and split GISAID genomes (i.e.: GISAID.fasta). We will split all the data in three pieces with pyfasta (assuming <300000 sequences).   
+pyfasta split -n 3 GISAID.fasta && gzip GISAID.fasta && rm *.fasta.flat *.fasta.gdx
 
 # (1) Processing fasta chunks using 10 threads. Provide full path to covid19-refseq.fasta 
 ulimit -n 1000000 && ulimit -s 299999  # increase stack size and open file limit, see README_ulimit for details.
@@ -192,16 +188,18 @@ for fasta in *.fasta; do
 SARS-CoV-2-processing-fasta -f ${fasta} -g /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta -t 10
 done
 
-# (4) Merging variants. Copy VCF files in the processed folders and execute SARS-CoV-2-merge-variants.sh
+# (4) Merge variants. Copy VCF files in the processed folders and execute SARS-CoV-2-merge-variants
 mkdir all_variants
-for i in ./all_seqs_human_GISAID_Nov_30_2020.0/*vcf; do cp "$i" ./all_variants/; done
-for i in ./all_seqs_human_GISAID_Nov_30_2020.1/*vcf; do cp "$i" ./all_variants/; done
-for i in ./all_seqs_human_GISAID_Nov_30_2020.2/*vcf; do cp "$i" ./all_variants/; done
+for i in ./GISAID.0/*vcf; do cp "$i" ./all_variants/; done
+for i in ./GISAID.1/*vcf; do cp "$i" ./all_variants/; done
+for i in ./GISAID.2/*vcf; do cp "$i" ./all_variants/; done
 cd all_variants
 ulimit -n 1000000 && ulimit -s 299999  # increase stack size and open file limit, see README_ulimit for details.
 SARS-CoV-2-merge-variants -g /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta
 ```
-Merging 229116 genomes in a single VCF takes ~48 hrs using a single core. 
+Merging 229116 GISAID genomes in a single VCF takes ~48 hrs using a single core.
+
+Then, users can process the output (merged.GISAID.vcf) as presented in the README:  
 
 ### Number of variants per genome
 
@@ -223,243 +221,4 @@ rm vcf_files variants_per_sample
 sed -i 's/.fa.left.vcf//'g logfile_variants_GISAID
 rm logfile_variants_GISAID_freebayes
 ```
-
 logfile_variants_GISAID file contains the GISAID accession along with the number of detected variants.
-
-
-## II) Collecting variants per geographical region (Nov 2020)
-- By using freebayes we can call variants from GISAID SARS-CoV-2 FASTA genomes and merge these variants in a single VCF containing all sample names. The fasta collections from GISAID per geographical region are the following:
--  Asia_human_GISAID_Nov_30_2020.fasta
--  Africa_human_GISAID_Nov_30_2020.fasta
--  Europe_human_GISAID_Nov_30_2020.fasta
--  North_America_human_GISAID_Nov_30_2020.fasta
--  South_America_human_GISAID_Nov_30_2020.fasta
--  Oceania_human_GISAID_Nov_30_2020.fasta
--  all_seqs_human_GISAID_Nov_30_2020 (merge)
-
-all these fasta files are available for download here: https://usegalaxy.org/u/carlosfarkas/h/human-gisaid-sequences-jan-nov-2020 and can be downloaded with wget as follows: 
-
-```
-wget -O Africa_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b583093f831b6fb6cf/display?to_ext=fasta
-wget -O Asia_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b584447f682ea46272/display?to_ext=fasta
-wget -O Europe_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b5f609b29fbc5861a5/display?to_ext=fasta
-wget -O North_America_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b50ee3690388e9b6c4/display?to_ext=fasta
-wget -O South_America_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b547c47e721101ca33/display?to_ext=fasta
-wget -O Oceania_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b549c2603dc9322724/display?to_ext=fasta
-```
-- Users can execute the pipeline including vcftools analysis on every geographical region as depicted here https://github.com/cfarkas/SARS-CoV-2-freebayes#iv-nucleotide-diversity-and-tajimas-d-test-calculation-per-geographical-region. 
-- Assuming binaries are in ```/usr/local/bin``` and users previously did ```samtools faidx covid19-refseq.fasta```, do the following:
-
-```
-mkdir diversity
-cd diversity
-
-### Full analysis, using 10 threads 
-
-### Africa                                 
-mkdir GISAID_Africa && cd GISAID_Africa
-wget -O Africa_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b583093f831b6fb6cf/display?to_ext=fasta
-ulimit -n 1000000 && ulimit -s 299999
-SARS-CoV-2-GISAID-freebayes -f Africa_human_GISAID_Nov_30_2020.fasta -g /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta -t 10
-vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out Africa.50    # 50 bp sliding window
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out Africa.50      # 50 bp sliding window
-cd ..
-
-### Asia                                 
-mkdir GISAID_Asia && cd GISAID_Asia
-wget -O Asia_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b584447f682ea46272/display?to_ext=fasta
-ulimit -n 1000000 && ulimit -s 299999
-SARS-CoV-2-GISAID-freebayes -f Asia_human_GISAID_Nov_30_2020.fasta -g /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta -t 10
-vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out Asia.50    # 50 bp sliding window
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out Asia.50      # 50 bp sliding window
-cd ..
-
-### North_America                                
-mkdir GISAID_North_America && cd GISAID_North_America  
-wget -O North_America_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b50ee3690388e9b6c4/display?to_ext=fasta
-ulimit -n 1000000 && ulimit -s 299999
-SARS-CoV-2-GISAID-freebayes -f North_America_human_GISAID_Nov_30_2020.fasta /full/path/to/covid19-refseq.fasta -t 10
-vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out North_America.50    # 50 bp sliding window
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out North_America.50      # 50 bp sliding window
-cd ..
-
-### South_America                                
-mkdir GISAID_South_America && cd GISAID_South_America
-wget -O South_America_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b547c47e721101ca33/display?to_ext=fasta
-ulimit -n 1000000 && ulimit -s 299999
-SARS-CoV-2-GISAID-freebayes -f South_America_human_GISAID_Nov_30_2020.fasta -g /full/path/to/covid19-refseq.fasta -t 10
-vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out South_America.50    # 50 bp sliding window
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out South_America.50      # 50 bp sliding window
-cd ..
-
-### Oceania                               
-mkdir GISAID_Oceania && cd GISAID_Oceania
-wget -O Oceania_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b549c2603dc9322724/display?to_ext=fasta
-ulimit -n 1000000 && ulimit -s 299999
-SARS-CoV-2-GISAID-freebayes -f Oceania_human_GISAID_Nov_30_2020.fasta -g /full/path/to/covid19-refseq.fasta -t 10
-vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out Oceania.50    # 50 bp sliding window
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out Oceania.50      # 50 bp sliding window
-cd ..
-```
-### Europe case. 
-- Until November 30, 2020, 145884 samples from Europe were submitted to GISAID database. Due the large amount of samples, we will split these fasta sequences in two chunks and then, we will apply the two-step pipeline to process all variants. 
-- Assuming binaries are in ```/usr/local/bin``` and users previously did ```samtools faidx covid19-refseq.fasta```, do the following:
- 
-```                              
-mkdir GISAID_Europe && cd GISAID_Europe
-wget -O Europe_human_GISAID_Nov_30_2020.fasta https://usegalaxy.org/datasets/bbd44e69cb8906b5f609b29fbc5861a5/display?to_ext=fasta
-pyfasta split -n 2 Europe_human_GISAID_Nov_30_2020.fasta && gzip Europe_human_GISAID_Nov_30_2020.fasta && rm *.fasta.flat *.fasta.gdx
-
-# two-step pipeline. Provide full path to covid19-refseq.fasta in SARS-CoV-2-freebayes repo folder. 
-ulimit -n 1000000 && ulimit -s 299999
-for fasta in *.fasta; do
-SARS-CoV-2-processing-fasta -f ${fasta} -g /full/path/to/covid19-refseq.fasta -t 10
-done
-mkdir Europe_variants
-cp ./Europe_human_GISAID_Nov_30_2020.0/*vcf ./Europe_variants/
-cp ./Europe_human_GISAID_Nov_30_2020.1/*vcf ./Europe_variants/
-cd Europe_variants
-ulimit -n 1000000 && ulimit -s 299999  # increase stack size and open file limit, see README_ulimit for details.
-SARS-CoV-2-merge-variants -g /full/path/to/covid19-refseq.fasta
-
-# Nucleotide diversity
-vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out Europe.50  # 50 bp sliding window
-
-# Tajima's D. This test will fail with >60000 samples. Short solution: donwsample individuals, retaining the same number of variants in the merge:
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --max-indv 50000 --haploid --out Europe.50000  # 50 bp sliding window
-```
-
-## III) π versus Tajima's D values per bin
-- Inside every geographical folder, 50 bp bins containing π and Tajima's D values can be joined by bin for plotting purposes, as depicted here: https://doi.org/10.1016/j.tig.2006.06.005.  As example for π and Tajima's D values from every geographical region. 
-- Assuming binaries are in ```/usr/local/bin``` and users previously runned ```samtools faidx covid19-refseq.fasta```: 
-```  
-# Africa
-awk '{print $1"\t"$3"\t"$4"\t"$5}' Africa.50.windowed.pi > Africa.50.subset.windowed.pi
-join -j 2 <(sort -k2 Africa.50.subset.windowed.pi) <(sort -k2 Africa.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
-sort -k1 -n joined > Africa.50.pi.D && rm joined Africa.50.subset.windowed.pi
-pi-tajima -f Africa.50.pi.D -v merged.GISAID.AF.vcf                                          # Run pi-tajima    
-
-# Asia
-awk '{print $1"\t"$3"\t"$4"\t"$5}' Asia.50.windowed.pi > Asia.50.subset.windowed.pi
-join -j 2 <(sort -k2 Asia.50.subset.windowed.pi) <(sort -k2 Asia.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
-sort -k1 -n joined > Asia.50.pi.D && rm joined Asia.50.subset.windowed.pi
-pi-tajima -f Asia.50.pi.D -v merged.GISAID.AF.vcf                                            # Run pi-tajima 
-
-# Europe
-awk '{print $1"\t"$3"\t"$4"\t"$5}' Europe.50.windowed.pi > Europe.50.subset.windowed.pi
-join -j 2 <(sort -k2 Europe.50.subset.windowed.pi) <(sort -k2 Europe.50000.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
-sort -k1 -n joined > Europe.50.pi.D && rm joined Europe.50.subset.windowed.pi
-pi-tajima -f Europe.50.pi.D -v merged.GISAID.AF.vcf                                          # Run pi-tajima 
-
-# North_America
-awk '{print $1"\t"$3"\t"$4"\t"$5}' North_America.50.windowed.pi > North_America.50.subset.windowed.pi
-join -j 2 <(sort -k2 North_America.50.subset.windowed.pi) <(sort -k2 North_America.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
-sort -k1 -n joined > North_America.50.pi.D && rm joined North_America.50.subset.windowed.pi
-pi-tajima -f North_America.50.pi.D -v merged.GISAID.AF.vcf                                   # Run pi-tajima 
-
-# South_America
-awk '{print $1"\t"$3"\t"$4"\t"$5}' South_America.50.windowed.pi > South_America.50.subset.windowed.pi
-join -j 2 <(sort -k2 South_America.50.subset.windowed.pi) <(sort -k2 South_America.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
-sort -k1 -n joined > South_America.50.pi.D && rm joined South_America.50.subset.windowed.pi
-pi-tajima -f South_America.50.pi.D -v merged.GISAID.AF.vcf                                   # Run pi-tajima 
-
-# Oceania
-awk '{print $1"\t"$3"\t"$4"\t"$5}' Oceania.50.windowed.pi > Oceania.50.subset.windowed.pi
-join -j 2 <(sort -k2 Oceania.50.subset.windowed.pi) <(sort -k2 Oceania.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
-sort -k1 -n joined > Oceania.50.pi.D && rm joined Oceania.50.subset.windowed.pi
-pi-tajima -f Oceania.50.pi.D -v merged.GISAID.AF.vcf                                         # Run pi-tajima 
-```  
-after executing this, check "postprocessing_pi_D_output_files"  subfolder, containing:
-- bins outside 2.5 and 97.5% confidence intervals are outliers for further study (check bins_2.5%_confidencce.bed and bins_2.5%_confidencce.bed files). 
-- pi_tajima.pdf plot, for a visual inspection of these regions.
-- 2.5_CI_confidence.recode.vcf.gz and 97.5_CI_confidence.recode.vcf.gz, gzipped vcf files containing variants falling in these regions
-
-## IV) Analysis of B.1.1.7 GISAID lineage (Variant of Concern, Jan 07th, 17th and 27th, 2020) 
-- The analysis of SARS-CoV-2 B.1.1.7 lineage genomes, containing the UK variant or "Variant of Concern" signature (at January 27, 2020 = 36308 genomes) can be executed as follows. GISAID genomes, metadata and acknowledgements are available here: https://usegalaxy.org/u/carlosfarkas/h/vui.
-- In a folder named "B.1.1.7":
-```
-mkdir B.1.1.7
-cd B.1.1.7
-
-# getting metadata
-wget -O gisaid_B.1.1.7-Jan-07-2021.tsv https://usegalaxy.org/datasets/bbd44e69cb8906b5f9ae5e1c48e88d49/display?to_ext=tabular
-wget -O gisaid_B.1.1.7-Jan-08-2020-Jan-17-2021.tsv https://usegalaxy.org/datasets/bbd44e69cb8906b58c4a509d42e46a7d/display?to_ext=tabular
-wget -O gisaid_B.1.1.7-Jan-18-2021-Jan-24-2021.tsv https://usegalaxy.org/datasets/bbd44e69cb8906b59e34709fa9c80d81/display?to_ext=tabular
-wget -O gisaid_B.1.1.7-Jan-25-2021-Jan-27-2021.tsv https://usegalaxy.org/datasets/bbd44e69cb8906b5c451ec9f741911e2/display?to_ext=tabular
-
-# getting sequences
-wget -O gisaid_B.1.1.7-Jan-07-2021.fasta.gz https://usegalaxy.org/datasets/bbd44e69cb8906b5cc5a79e7f9cbc944/display?to_ext=fasta.gz
-wget -O gisaid_B.1.1.7-Jan-08-2020-Jan-17-2021.fasta.gz https://usegalaxy.org/datasets/bbd44e69cb8906b54706d84fc68905d7/display?to_ext=fasta.gz
-wget -O gisaid_B.1.1.7-Jan-18-2021-Jan-24-2021.fasta.gz https://usegalaxy.org/datasets/bbd44e69cb8906b5eefeb33014595102/display?to_ext=fasta.gz
-wget -O gisaid_B.1.1.7-Jan-25-2021-Jan-27-2021.fasta.gz https://usegalaxy.org/datasets/bbd44e69cb8906b52ce59c3fd002ba82/display?to_ext=fasta.gz
-
-gunzip *fasta.gz
-
-### Join sequences Until January 27, 2021
-cat *fasta > B.1.1.7-Jan-27-2021.fasta
-cat *tsv > B.1.1.7-Jan-27-2021.tsv
-
-### Join sequences Until January 17, 2021
-cat gisaid_B.1.1.7-Jan-07-2021.fasta gisaid_B.1.1.7-Jan-08-2020-Jan-17-2021.fasta > B.1.1.7-Jan-17-2021.fasta
-cat gisaid_B.1.1.7-Jan-07-2021.tsv gisaid_B.1.1.7-Jan-08-2020-Jan-17-2021.tsv > B.1.1.7-Jan-17-2021.tsv
-
-mkdir Jan_07_2021
-mv gisaid_B.1.1.7-Jan-07-2021.* ./Jan_07_2021/
-mkdir Jan_17_2021
-mv B.1.1.7-Jan-17-2021.* ./Jan_17_2021/
-mkdir Jan_27_2021
-mv B.1.1.7-Jan-27-2021.* ./Jan_27_2021/
-
-### Processing sequences until Jan 07, 2021
-cd Jan_07_2021
-SARS-CoV-2-GISAID-freebayes-nolimit -f gisaid_B.1.1.7-Jan-07-2021.fasta -g /full/path/to/covid19-refseq.fasta -t 30
-vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out B.1.1.7.50    # 50 bp sliding window
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out B.1.1.7.50      # 50 bp sliding window
-awk '{print $1"\t"$3"\t"$4"\t"$5}' B.1.1.7.50.windowed.pi > B.1.1.7.50.subset.windowed.pi
-join -j 2 <(sort -k2 B.1.1.7.50.subset.windowed.pi) <(sort -k2 B.1.1.7.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
-sort -k1 -n joined > B.1.1.7.50.pi.D && rm joined B.1.1.7.50.subset.windowed.pi
-pi-tajima -f B.1.1.7.50.pi.D -v merged.GISAID.AF.vcf
-cd ..
-
-### Processing sequences until Jan 17, 2021
-cd Jan_17_2021
-SARS-CoV-2-GISAID-freebayes-nolimit -f B.1.1.7-Jan-17-2021.fasta -g /full/path/to/covid19-refseq.fasta -t 30
-vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out B.1.1.7.50    # 50 bp sliding window
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out B.1.1.7.50      # 50 bp sliding window
-awk '{print $1"\t"$3"\t"$4"\t"$5}' B.1.1.7.50.windowed.pi > B.1.1.7.50.subset.windowed.pi
-join -j 2 <(sort -k2 B.1.1.7.50.subset.windowed.pi) <(sort -k2 B.1.1.7.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
-sort -k1 -n joined > B.1.1.7.50.pi.D && rm joined B.1.1.7.50.subset.windowed.pi
-pi-tajima -f B.1.1.7.50.pi.D -v merged.GISAID.AF.vcf
-cd ..
-
-### Processing sequences until Jan 27, 2021
-cd Jan_27_2021
-SARS-CoV-2-GISAID-freebayes-nolimit -f B.1.1.7-Jan-27-2021.fasta -g /full/path/to/covid19-refseq.fasta -t 30
-vcftools --vcf merged.GISAID.AF.vcf --window-pi 50 --haploid --out B.1.1.7.50    # 50 bp sliding window
-vcftools --vcf merged.GISAID.AF.vcf --TajimaD 50 --haploid --out B.1.1.7.50      # 50 bp sliding window
-awk '{print $1"\t"$3"\t"$4"\t"$5}' B.1.1.7.50.windowed.pi > B.1.1.7.50.subset.windowed.pi
-join -j 2 <(sort -k2 B.1.1.7.50.subset.windowed.pi) <(sort -k2 B.1.1.7.50.Tajima.D) -o 1.2,1.4,2.4> joined && sed -i 's/ /\t/'g joined
-sort -k1 -n joined > B.1.1.7.50.pi.D && rm joined B.1.1.7.50.subset.windowed.pi
-pi-tajima -f B.1.1.7.50.pi.D -v merged.GISAID.AF.vcf
-cd ..
-
-### SnpEff processing
-
-cd Jan_07_2021
-wget -O B.1.1.7-Jan-07-2021.SnpEff.vcf https://usegalaxy.org/datasets/bbd44e69cb8906b58d4322a6ef89f96c/display?to_ext=vcf
-SnpEff_processing -v B.1.1.7-Jan-07-2021.SnpEff.vcf
-cd ..
-
-cd Jan_17_2021
-wget -O B.1.1.7-Jan-17-2021.SnpEff.vcf https://usegalaxy.org/datasets/bbd44e69cb8906b5a8c52ff92efc5fcf/display?to_ext=vcf	
-SnpEff_processing -v B.1.1.7-Jan-17-2021.SnpEff.vcf
-cd ..
-
-cd Jan_27_2021
-wget -O B.1.1.7-Jan-27-2021.SnpEff.vcf https://usegalaxy.org/datasets/bbd44e69cb8906b59bd9ba0d87ae45c8/display?to_ext=vcf	
-SnpEff_processing -v B.1.1.7-Jan-27-2021.SnpEff.vcf
-cd ..
-```
-In each folder, Check "postprocessing_pi_D_output_files" subdirectory, containing: 
-- bins_2.5%_confidence.bed : bins containing an excess of low frequency polymorphisms or alleles under negative selection. 
-- bins_97.5%_confidence.bed : bins containing both low and high frequency polymorphisms (towards balancing selection)
