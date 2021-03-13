@@ -198,7 +198,7 @@ ulimit -n 1000000 && ulimit -s 299999  # increase stack size and open file limit
 SARS-CoV-2-merge-variants -g /full/path/to/SARS-CoV-2-freebayes/covid19-refseq.fasta
 ```
 - Merging 229116 GISAID genomes in a single VCF takes ~48 hrs using a single core.
-- The output (merged.GISAID.vcf) can be processed for pi-tajima analysis as presented here: https://github.com/cfarkas/SARS-CoV-2-freebayes/blob/master/README.md#iii-nucleotide-diversity-and-tajimas-d-test-calculation-with-pi-tajima 
+- The output (merged.GISAID.AF.vcf) can be processed for pi-tajima analysis as presented here: https://github.com/cfarkas/SARS-CoV-2-freebayes/blob/master/README.md#iii-nucleotide-diversity-and-tajimas-d-test-calculation-with-pi-tajima 
 
 ### Number of variants per genome
 
