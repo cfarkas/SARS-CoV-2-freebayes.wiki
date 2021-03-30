@@ -1,6 +1,6 @@
 ## Welcome to the SARS-CoV-2-freebayes wiki!
 
-This page presents a way to analyze SARS-CoV-2 GISAID FASTA genomes, by using a two-step pipeline. This pipeline can be useful when users are dealing with more than 100000 viral genome sequences. 
+This page presents a way to analyze SARS-CoV-2 GISAID FASTA genomes until November 30, 2020, by using a two-step pipeline. This pipeline can be useful when users are dealing with more than 100000 viral genome sequences. 
 
 ## Installation Requirements:
 
@@ -176,7 +176,7 @@ library(vcfR)
 
 ## I) Two-Step Full pipeline: Processing all GISAID sequences until November 30, 2020
 - FASTA GISAID sequences are increasingly growing since the beginning of the pandemic, and it is preferable to process them by chunks of less than 100000 sequences. Users can obtain a single VCF with calculated viral frequencies in two steps (1 and 2) after downloading this repository, install it and process the user-provided GISAID sequences. 
-- If users have GISAID sequences until November 30, 2020 (229116 sequences), these commands will help to process all of them into a single VCF.    
+- If users have GISAID sequences until November 30, 2020 (>220k sequences), these commands will help to process all of them into a single VCF.    
 - Assuming binaries are in ```/usr/local/bin``` and users previously runned ```samtools faidx covid19-refseq.fasta```:
 
 ``` 
